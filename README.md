@@ -1,5 +1,6 @@
 # MedExplain-RAG
 
+**Live Demo:** [https://medexplain-rag-czrp.onrender.com](https://medexplain-rag-czrp.onrender.com)  
 **Repository:** [https://github.com/BALAJIPASAM099/medexplain-rag](https://github.com/BALAJIPASAM099/medexplain-rag)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/BALAJIPASAM099/medexplain-rag)
