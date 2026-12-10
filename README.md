@@ -1,5 +1,9 @@
 # MedExplain-RAG
 
+**Repository:** [https://github.com/BALAJIPASAM099/medexplain-rag](https://github.com/BALAJIPASAM099/medexplain-rag)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/BALAJIPASAM099/medexplain-rag)
+
 **An Evidence-Grounded Multimodal Framework for Explainable Preliminary Health Assessment**
 
 ## Description
