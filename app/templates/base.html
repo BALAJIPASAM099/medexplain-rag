@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}MedExplain-RAG{% endblock %}</title>
+  <meta name="description" content="{% block description %}Evidence-grounded, multimodal, explainable preliminary health assessment.{% endblock %}">
+  <meta name="theme-color" content="#0f766e">
+
+  {# Applies the saved theme and the motion preference before first paint. #}
+  <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+</head>
+<body class="{% block body_class %}{% endblock %}" data-layout="{% block layout %}scroll{% endblock %}"
+      data-max-message="{{ limits.message }}" data-max-note="{{ limits.note }}"
+      data-max-images="{{ limits.images }}" data-max-upload-mb="{{ limits.upload_mb }}">
+
+<a class="skip-link" href="#main">Skip to content</a>
+{% block progress %}<div class="scroll-progress" data-progress aria-hidden="true"></div>{% endblock %}
+
+<div class="app {{ 'app--fixed' if self.layout() == 'fixed' }}">
+  {% set topbar_extra %}{% block topbar_extra %}{% endblock %}{% endset %}
+  {% include "components/navbar.html" %}
+
+  {% block main %}{% endblock %}
+
+  {% if self.layout() != 'fixed' %}{% include "components/footer.html" %}{% endif %}
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <div class="callout callout--warn fixed inset-x-4 bottom-4 z-50">
+    <p>MedExplain-RAG needs JavaScript for assessments and history. The reference pages work without it.</p>
+  </div>
+</noscript>
+
+<script src="{{ url_for('static', filename='vendor/gsap.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vendor/ScrollTrigger.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vendor/lenis.min.js') }}" defer></script>
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% import "components/auth.html" as auth %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Create an account — MedExplain-RAG{% endblock %}
+{% block progress %}{% endblock %}
+
+{% block main %}
+{% call auth.shell('Get started', 'Create your account', 'It takes a minute. Your history then follows you, not your browser.') %}
+
+  <form class="mt-8 flex flex-col gap-5" id="auth-form" method="post" action="{{ url_for('auth.register') }}" novalidate data-enter>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next }}">
+
+    {% if errors.form %}
+      <div class="callout callout--danger" role="alert">{{ ui.icon('warning', class='') }}<p>{{ errors.form }}</p></div>
+    {% endif %}
+
+    {{ auth.field('name', 'Full name', value=values.name, error=errors.name,
+                  autocomplete='name', maxlength=80, autofocus=true) }}
+    {{ auth.field('email', 'Email', type='email', value=values.email, error=errors.email,
+                  autocomplete='email', maxlength=254) }}
+    {{ auth.field('password', 'Password', type='password', error=errors.password,
+                  hint='At least ' ~ limits.password_min ~ ' characters, with a number or symbol.',
+                  autocomplete='new-password', minlength=limits.password_min, maxlength=128) }}
+
+    <div class="strength" id="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    {{ auth.field('confirm', 'Confirm password', type='password', error=errors.confirm,
+                  autocomplete='new-password', maxlength=128) }}
+
+    <button class="button button--primary button--lg w-full" type="submit" id="auth-submit">
+      Create account {{ ui.icon('arrow', class='icon-nudge') }}
+    </button>
+  </form>
+
+  <p class="mt-6 text-sm text-ink-2" data-enter>
+    Already have an account?
+    <a href="{{ url_for('auth.login', next=next) if next else url_for('auth.login') }}">Sign in</a>
+  </p>
+
+{% endcall %}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}"></script>
+{% endblock %}

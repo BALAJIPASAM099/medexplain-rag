@@ -1,0 +1,43 @@
+# MedExplain-RAG dependencies
+#
+# STRONGLY RECOMMENDED: install into a virtual environment, not your global
+# Python. faiss-cpu and numpy pin tightly against each other and can break
+# other projects (scikit-learn, TensorFlow) if installed globally.
+#
+#     python -m venv .venv
+#     .venv\Scripts\activate
+#     pip install -r requirements.txt
+
+# ── Core (required) ────────────────────────────────────────────────────────
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Flask-WTF>=1.2
+python-dotenv>=1.0
+pandas>=2.0
+Pillow>=10.0
+joblib>=1.3
+
+# numpy is pinned below 2.0: faiss-cpu 1.8.0 and scikit-learn 1.3.x are both
+# built against the numpy 1.x ABI. Raising it breaks both with a
+# "numpy.dtype size changed" binary-incompatibility error.
+numpy>=1.24,<2.0
+scikit-learn>=1.3,<1.6
+
+# ── Gemini (required for AI analysis + image understanding) ────────────────
+google-genai>=1.0
+
+# ── FAISS semantic search (recommended — ~15 MB) ───────────────────────────
+# Pinned for numpy 1.x compatibility. Without it the app falls back to exact
+# numpy search, which is identical in result and fine at this corpus size.
+faiss-cpu==1.8.0
+
+# ── Offline embeddings (optional — pulls ~2 GB of PyTorch) ─────────────────
+# Only needed for semantic search with no internet connection. The app falls
+# back Gemini → sentence-transformers → TF-IDF automatically.
+# sentence-transformers>=2.2
+
+# ── Production server ──────────────────────────────────────────────────────
+gunicorn>=22.0.0
+
+# ── Tests ──────────────────────────────────────────────────────────────────
+pytest>=8.0

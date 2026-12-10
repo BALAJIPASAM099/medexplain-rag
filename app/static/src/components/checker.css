@@ -1,0 +1,75 @@
+/* --- CHECKER --- */
+.checker { display: flex; flex-direction: column; gap: var(--space-4); }
+.checker-section {
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.checker-head { margin-bottom: var(--space-4); }
+.checker-head h2 { font-size: var(--text-md); font-weight: 600; }
+.checker-head p { font-size: var(--text-sm); color: var(--text-tertiary); margin-top: 2px; }
+
+.symptom-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+.symptom-group { border: none; margin: 0; padding: 0; }
+.symptom-group legend {
+  font-size: var(--text-2xs); font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 0 0 var(--space-2);
+}
+.checkbox-grid { display: flex; flex-direction: column; gap: 2px; }
+
+.checkbox {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 5px var(--space-2);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.checkbox:hover { background: var(--bg-hover); }
+.checkbox input { width: 15px; height: 15px; accent-color: var(--brand); cursor: pointer; flex-shrink: 0; }
+.checkbox input:checked + span { color: var(--brand-text); font-weight: 500; }
+
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.checker label, .field-wide {
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: var(--text-2xs); font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.checker label.checkbox {
+  flex-direction: row; text-transform: none; letter-spacing: normal;
+  font-size: var(--text-sm); font-weight: 400; color: var(--text-primary);
+}
+.checker input[type="text"], .checker input[type="number"],
+.checker select, .checker textarea {
+  padding: 8px var(--space-3);
+  font-size: var(--text-sm); font-weight: 400;
+  letter-spacing: normal; text-transform: none;
+  color: var(--text-primary);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+.checker input:focus, .checker select:focus, .checker textarea:focus {
+  outline: none; border-color: var(--brand);
+}
+
+.checker-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  position: sticky; bottom: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+.selected-count { font-size: var(--text-sm); color: var(--text-secondary); }
+
+.checker-result { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-8); }
+.result-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+.result-columns > div { display: flex; flex-direction: column; gap: var(--space-3); }

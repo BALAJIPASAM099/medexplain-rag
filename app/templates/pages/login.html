@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "components/auth.html" as auth %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Sign in — MedExplain-RAG{% endblock %}
+{% block progress %}{% endblock %}
+
+{% block main %}
+{% call auth.shell('Welcome back', 'Sign in', 'Pick up where you left off — your assessments and notes are waiting.') %}
+
+  <form class="mt-8 flex flex-col gap-5" id="auth-form" method="post" action="{{ url_for('auth.login') }}" novalidate data-enter>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next }}">
+
+    {% if errors.form %}
+      <div class="callout callout--danger" role="alert">{{ ui.icon('warning', class='') }}<p>{{ errors.form }}</p></div>
+    {% endif %}
+
+    {{ auth.field('email', 'Email', type='email', value=values.email, error=errors.email,
+                  autocomplete='email', maxlength=254, autofocus=true) }}
+    {{ auth.field('password', 'Password', type='password', error=errors.password,
+                  autocomplete='current-password') }}
+
+    <button class="button button--primary button--lg w-full" type="submit" id="auth-submit">
+      Sign in {{ ui.icon('arrow', class='icon-nudge') }}
+    </button>
+  </form>
+
+  <p class="mt-6 text-sm text-ink-2" data-enter>
+    New here?
+    <a href="{{ url_for('auth.register', next=next) if next else url_for('auth.register') }}">Create an account</a>
+  </p>
+
+{% endcall %}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}"></script>
+{% endblock %}

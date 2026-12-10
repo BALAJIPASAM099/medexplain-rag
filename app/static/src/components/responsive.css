@@ -1,0 +1,100 @@
+/* --- RESPONSIVE --- */
+@media (max-width: 1180px) {
+  :root { --inspector-width: 360px; }
+}
+
+@media (max-width: 960px) {
+  .app--fixed { height: auto; min-height: 100vh; }
+  .workspace { grid-template-columns: 1fr; }
+  .conversation { min-height: 68vh; }
+  .inspector {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .inspector-body { max-height: none; }
+  .brand-text small { display: none; }
+}
+
+@media (max-width: 680px) {
+  :root { --topbar-height: 54px; }
+  .topbar { padding: 0 var(--space-3); gap: var(--space-2); }
+  .capabilities { display: none; }
+  .thread { padding: var(--space-5) var(--space-3) var(--space-3); }
+  .prompts, .composer { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .inspector-head, .inspector-body { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .tabs { margin: 0 var(--space-3); }
+  .profile-grid { grid-template-columns: repeat(2, 1fr); }
+  .msg { gap: var(--space-2); }
+}
+
+/* --- MOTION PREFERENCES --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-link { padding: 6px 9px; font-size: var(--text-xs); }
+  .brand-text small { display: none; }
+}
+
+@media (max-width: 900px) {
+  .result-columns, .two-col, .detail-columns, .dose-grid, .doc-meta { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .icon-button.nav-toggle { display: grid; }
+  .nav-indicator { display: none; }
+  .nav {
+    position: absolute; top: var(--topbar-height); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    margin: 0; padding: var(--space-3);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav-link { padding: 12px var(--space-3); font-size: var(--text-md); }
+  .nav-link:hover { background: var(--bg-hover); }
+  .nav-link.is-active { background: var(--brand-subtle); }
+  .page-head { flex-direction: column; }
+  .stat-tiles { width: 100%; }
+  .stat-tile { flex: 1; }
+  .insights { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .page { padding: var(--space-5) var(--space-3) var(--space-12); }
+  .grid--cards, .symptom-groups { grid-template-columns: 1fr; }
+  .history-row { flex-direction: column; }
+  .history-actions { width: 100%; justify-content: flex-end; }
+  .checker-section { padding: var(--space-4); }
+  .checker-actions { position: static; }
+  .profile-wide, .profile-check { grid-column: span 2; }
+  .modal-panel { max-height: 92vh; }
+}
+
+@media (max-width: 680px) {
+  .page-head h1 { font-size: var(--text-2xl); }
+  .modal { padding: 0; align-items: end; }
+  .modal-panel { width: 100%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .timeline { padding-left: 40px; }
+  .timeline-dot { left: -40px; }
+}
+
+/* Touch devices: no hover lift (it sticks after a tap). */
+@media (hover: none) {
+  .button:hover:not(:disabled), .bento:hover, .med-card:hover, .condition-card:hover { transform: none; }
+}
+
+/* The status chips share the bar with the account controls; below this width
+   they would wrap, and the same facts are in the inspector's Model tab. */
+.capabilities { flex-wrap: nowrap; }
+@media (max-width: 1500px) {
+  .capabilities { display: none; }
+}

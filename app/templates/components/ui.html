@@ -1,0 +1,117 @@
+{# Reusable UI building blocks. Import with:
+     {% import "components/ui.html" as ui %}                                #}
+
+{% set ICONS = {
+  'plus':     '<path d="M12 5v14M5 12h14"/>',
+  'search':   '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  'info':     '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>',
+  'warning':  '<path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6A2 2 0 0022 18L13.7 3.9a2 2 0 00-3.4 0z"/>',
+  'clock':    '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'arrow':    '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  'back':     '<path d="M15 19l-7-7 7-7"/>',
+  'close':    '<path d="M6 6l12 12M18 6L6 18"/>',
+  'print':    '<path d="M6 9V3h12v6M6 17H4v-6h16v6h-2M8 14h8v7H8z"/>',
+  'chat':     '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',
+  'image':    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>',
+  'database': '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  'vector':   '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7l7.3.7M7 8.4l1.4 7.2M11 16.6l5.6-6.6"/>',
+  'shield':   '<path d="M12 3l8 3v6c0 4.6-3.2 8.2-8 9-4.8-.8-8-4.4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  'bulb':     '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+  'link':     '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  'pill':     '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',
+  'history':  '<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2"/>',
+} %}
+
+{% macro icon(name, class="size-4", stroke=1.8) -%}
+<svg class="{{ class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONS[name] | safe }}</svg>
+{%- endmacro %}
+
+{# crumbs: list of (label, url) pairs; the last one is the current page. #}
+{% macro breadcrumbs(crumbs) %}
+<nav aria-label="Breadcrumb" data-enter>
+  <ol class="breadcrumbs">
+    <li><a href="{{ url_for('pages.home') }}">Home</a></li>
+    {% for label, url in crumbs %}
+      {% if loop.last %}<li><span aria-current="page">{{ label }}</span></li>
+      {% else %}<li><a href="{{ url }}">{{ label }}</a></li>{% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{% endmacro %}
+
+{# Page header. Pass stat tiles (or actions) in the call block. #}
+{% macro page_head(eyebrow, title, lede) %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow" data-enter>{{ eyebrow }}</p>
+    <h1 data-enter>{{ title }}</h1>
+    <p class="lede" data-enter>{{ lede }}</p>
+  </div>
+  {% if caller %}<div class="stat-tiles" data-enter>{{ caller() }}</div>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro stat_tile(value, label, count=true) %}
+<div class="stat-tile">
+  <strong {% if count and value is number %}data-count="{{ value }}"{% endif %}>{{ value }}</strong>
+  <span>{{ label }}</span>
+</div>
+{% endmacro %}
+
+{% macro callout(kind="info", title=none) %}
+<div class="callout callout--{{ kind }}" data-enter>
+  {{ icon('info' if kind == 'info' else 'warning', class='') }}
+  <div>
+    {% if title %}<strong>{{ title }}</strong>{% endif %}
+    <p>{{ caller() }}</p>
+  </div>
+</div>
+{% endmacro %}
+
+{# GET filter bar: a search box, then whatever selects the call block adds. #}
+{% macro filter_bar(action, query, placeholder, label, active=false) %}
+<form class="filter-bar" method="get" action="{{ action }}" role="search" data-enter>
+  <div class="search-field">
+    {{ icon('search', class='') }}
+    <label class="sr-only" for="q">{{ label }}</label>
+    <input type="search" id="q" name="q" value="{{ query or '' }}" placeholder="{{ placeholder }}" maxlength="100">
+  </div>
+  {{ caller() }}
+  <button class="button" type="submit">Filter</button>
+  {% if active %}<a class="button button--ghost" href="{{ action }}">Clear</a>{% endif %}
+</form>
+{% endmacro %}
+
+{% macro select(name, label, options, selected, placeholder) %}
+<label class="sr-only" for="{{ name }}">{{ label }}</label>
+<select id="{{ name }}" name="{{ name }}">
+  <option value="">{{ placeholder }}</option>
+  {% for value, text in options %}
+    <option value="{{ value }}" {{ 'selected' if value == selected }}>{{ text }}</option>
+  {% endfor %}
+</select>
+{% endmacro %}
+
+{% macro empty_state(title, clear_url) %}
+<div class="empty" data-enter>
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="21" cy="21" r="13"/><path d="M31 31l10 10"/></svg>
+  </div>
+  <h3>{{ title }}</h3>
+  <p>Try a different term, or <a href="{{ clear_url }}">clear the filters</a>.</p>
+</div>
+{% endmacro %}
+
+{# The optional "about you" inputs, shared by the chat and the checker. #}
+{% macro profile_fields() %}
+<label>Age<input type="number" id="age" min="0" max="120" step="1" inputmode="numeric" placeholder="35"></label>
+<label>Gender
+  <select id="gender"><option value="">—</option><option>Female</option><option>Male</option></select>
+</label>
+<label>Blood pressure
+  <select id="blood_pressure"><option value="">—</option><option>Low</option><option>Normal</option><option>High</option></select>
+</label>
+<label>Cholesterol
+  <select id="cholesterol"><option value="">—</option><option>Low</option><option>Normal</option><option>High</option></select>
+</label>
+{% endmacro %}

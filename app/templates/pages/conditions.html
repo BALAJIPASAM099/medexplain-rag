@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Conditions — MedExplain-RAG{% endblock %}
+{% block description %}The condition reference the ranking engine matches against: typical symptoms, onset, warning signs and supporting sources.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    {{ ui.breadcrumbs([('Conditions', none)]) }}
+
+    {% call ui.page_head('Reference', 'Conditions',
+        'Every condition the ranking engine can match against, with its typical symptom pattern, how quickly it usually comes on, the warning signs that change the plan, and the guidance behind it. This is the table the explanation scores against — nothing is hidden behind it.') %}
+      {{ ui.stat_tile(conditions | length, 'conditions') }}
+      {{ ui.stat_tile(symptom_count, 'distinct symptoms') }}
+    {% endcall %}
+
+    {% set categories = [] %}
+    {% for item in all_categories %}{% set _ = categories.append((item, item | replace('-', ' ') | title)) %}{% endfor %}
+    {% call ui.filter_bar(url_for('pages.conditions'), query, 'Search by condition or symptom…',
+                          'Search conditions', active=(query or category)) %}
+      {{ ui.select('category', 'Body system', categories, category, 'All systems') }}
+    {% endcall %}
+
+    {% if conditions %}
+      <p class="result-count" aria-live="polite">{{ conditions | length }} result{{ '' if conditions | length == 1 else 's' }}</p>
+
+      <div class="grid grid--cards" data-reveal="group">
+        {% for item in conditions %}
+          <article class="condition-card condition-card--{{ item.category }}">
+            <div class="condition-head">
+              <h2>{{ item.condition }}</h2>
+              <span class="pill pill--muted">{{ item.category | replace('-', ' ') }}</span>
+            </div>
+
+            {% if item.onset %}
+              <p class="condition-onset">{{ ui.icon('clock', class='') }} {{ item.onset }} onset</p>
+            {% endif %}
+
+            <p class="eyebrow">Typical symptoms</p>
+            <div class="tags">
+              {% for symptom in item.symptoms %}<span class="tag tag--match">{{ symptom }}</span>{% endfor %}
+            </div>
+
+            {% if item.red_flags %}
+              <p class="eyebrow">Warning signs</p>
+              <div class="tags">
+                {% for flag in item.red_flags %}<span class="tag tag--denied no-underline">{{ flag }}</span>{% endfor %}
+              </div>
+            {% endif %}
+
+            {% if item.documents %}
+              <div class="condition-sources">
+                <p class="eyebrow">Sources</p>
+                {% for document in item.documents %}
+                  <a class="source-link" href="{{ url_for('pages.knowledge') }}#{{ document.id }}">
+                    <span class="evidence-id">{{ document.id }}</span> {{ document.title }}
+                  </a>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if item.medicines %}
+              <div class="condition-meds">
+                <p class="eyebrow">May help</p>
+                <div class="tags">
+                  {% for medicine in item.medicines %}
+                    <a class="tag tag--match tag--link" href="{{ url_for('pages.medicine_detail', medicine_id=medicine.id) }}">{{ medicine.name }}</a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ ui.empty_state('No condition matched', url_for('pages.conditions')) }}
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

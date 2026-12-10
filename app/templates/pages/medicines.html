@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Medicines — MedExplain-RAG{% endblock %}
+{% block description %}Over-the-counter self-care reference: what each medicine treats, label doses, who must not take it, and when to stop and see someone.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    {{ ui.breadcrumbs([('Medicines', none)]) }}
+
+    {% call ui.page_head('Reference', 'Medicines',
+        'Over-the-counter options for symptom relief, with label doses, who must not take them, and the point at which self-treating should stop. Prescription-only medicines are listed too — described, never recommended.') %}
+      {{ ui.stat_tile(medicines | selectattr('availability', 'equalto', 'otc') | list | length, 'over the counter') }}
+      {{ ui.stat_tile(medicines | selectattr('availability', 'equalto', 'prescription') | list | length, 'prescription only') }}
+    {% endcall %}
+
+    {% call ui.callout('info') %}
+      This is general information, not a prescription. Always read the label, check whether
+      another product you are taking contains the same ingredient, and ask a pharmacist if
+      anything is unclear — that conversation is free and they are trained for exactly this.
+    {% endcall %}
+
+    {% set categories = [] %}
+    {% for item in all_categories %}{% set _ = categories.append((item, item)) %}{% endfor %}
+    {% call ui.filter_bar(url_for('pages.medicines'), query, 'Search by name, brand, symptom or condition…',
+                          'Search medicines', active=(query or category or availability)) %}
+      {{ ui.select('category', 'Category', categories, category, 'All categories') }}
+      {{ ui.select('availability', 'Availability',
+                   [('otc', 'Over the counter'), ('prescription', 'Prescription only')], availability, 'All') }}
+    {% endcall %}
+
+    {% if medicines %}
+      <p class="result-count" aria-live="polite">{{ medicines | length }} result{{ '' if medicines | length == 1 else 's' }}</p>
+
+      <div class="grid grid--cards" data-reveal="group">
+        {% for medicine in medicines %}
+          <a class="med-card {{ 'med-card--rx' if medicine.availability != 'otc' }}" data-spotlight
+             href="{{ url_for('pages.medicine_detail', medicine_id=medicine.id) }}">
+            <div class="med-card-head">
+              <h2>{{ medicine.name }}</h2>
+              <span class="pill {{ 'pill--rx' if medicine.availability != 'otc' else 'pill--otc' }}">
+                {{ 'Rx only' if medicine.availability != 'otc' else 'OTC' }}
+              </span>
+            </div>
+            <p class="med-class">{{ medicine.drug_class }}</p>
+
+            {% if medicine.common_brands %}
+              <p class="med-brands">Sold as {{ medicine.common_brands[:3] | join(', ') }}</p>
+            {% endif %}
+
+            {% if medicine.availability == 'otc' and medicine.treats %}
+              <div class="tags">
+                {% for symptom in medicine.treats[:5] %}<span class="tag tag--match">{{ symptom }}</span>{% endfor %}
+                {% if medicine.treats | length > 5 %}
+                  <span class="tag tag--missing">+{{ medicine.treats | length - 5 }}</span>
+                {% endif %}
+              </div>
+            {% elif medicine.availability != 'otc' %}
+              <p class="med-rx-note">Needs a clinician — open to read why</p>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ ui.empty_state('No medicine matched', url_for('pages.medicines')) }}
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

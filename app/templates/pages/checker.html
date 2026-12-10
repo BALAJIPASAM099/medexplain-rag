@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Symptom checker — MedExplain-RAG{% endblock %}
+{% block description %}A structured symptom checker: tick what applies and get the same evidence-grounded, explainable assessment.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    {{ ui.breadcrumbs([('Symptom checker', none)]) }}
+    {{ ui.page_head('Structured input', 'Symptom checker',
+        'Prefer ticking boxes to writing it out? Select what applies and you get the same assessment as the chat — the same retrieval, the same ranking, the same explanation of why.') }}
+
+    <form id="checker-form" class="checker" novalidate>
+
+      <section class="checker-section" data-enter>
+        <div class="checker-head flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2>1 · What are you experiencing?</h2>
+            <p>Pick everything that applies. Grouped by body system.</p>
+          </div>
+          <div class="search-field max-w-xs">
+            {{ ui.icon('search', class='') }}
+            <label class="sr-only" for="symptom-filter">Filter symptoms</label>
+            <input type="search" id="symptom-filter" placeholder="Filter symptoms…" autocomplete="off">
+          </div>
+        </div>
+        <div class="symptom-groups">
+          {% for group, symptoms in symptom_groups.items() %}
+            <fieldset class="symptom-group">
+              <legend>{{ group | replace('-', ' ') | title }}</legend>
+              <div class="checkbox-grid">
+                {% for symptom in symptoms %}
+                  <label class="checkbox">
+                    <input type="checkbox" name="symptom" value="{{ symptom }}">
+                    <span>{{ symptom }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endfor %}
+        </div>
+        <p class="field-hint mt-3" id="symptom-filter-empty" hidden>No symptom matches that. Try another word, or describe it in your own words on the Assess page.</p>
+      </section>
+
+      <section class="checker-section" data-reveal>
+        <div class="checker-head">
+          <h2>2 · How long, and how bad?</h2>
+        </div>
+        <div class="field-row">
+          <label>How long has this been going on?
+            <select id="duration">
+              <option value="">—</option>
+              <option value="for a few hours">A few hours</option>
+              <option value="since yesterday">Since yesterday</option>
+              <option value="for 2 days">2 days</option>
+              <option value="for 3 days">3 days</option>
+              <option value="for a week">About a week</option>
+              <option value="for 2 weeks">2 weeks</option>
+              <option value="for a month">A month or more</option>
+            </select>
+          </label>
+          <label>How severe does it feel?
+            <select id="severity">
+              <option value="">—</option>
+              <option value="mild">Mild — noticeable but manageable</option>
+              <option value="moderate">Moderate — it's affecting my day</option>
+              <option value="severe">Severe — I can't carry on normally</option>
+            </select>
+          </label>
+        </div>
+        <label class="field-wide">Anything else you want to add?
+          <textarea id="notes" rows="2" maxlength="500" placeholder="e.g. it started after I ate, it's worse at night…"></textarea>
+        </label>
+      </section>
+
+      <section class="checker-section" data-reveal>
+        <div class="checker-head">
+          <h2>3 · About you</h2>
+          <p>Optional. Used to filter out medicines that would be unsafe for you.</p>
+        </div>
+        <div class="field-row">{{ ui.profile_fields() }}</div>
+        <div class="field-row">
+          <label class="field-wide">Existing conditions
+            <input type="text" id="conditions" maxlength="300" placeholder="e.g. asthma, stomach ulcer, kidney disease">
+          </label>
+          <label class="field-wide">Drug allergies
+            <input type="text" id="allergies" maxlength="300" placeholder="e.g. penicillin, ibuprofen">
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="pregnant"><span>Pregnant or breastfeeding</span>
+        </label>
+      </section>
+
+      <div class="checker-actions">
+        <div class="flex items-center gap-3">
+          <p class="selected-count" id="selected-count" aria-live="polite">No symptoms selected</p>
+          <button class="button button--ghost" type="button" id="clear-symptoms" hidden>Clear</button>
+        </div>
+        <button class="button button--primary" type="submit" id="checker-submit">
+          Get assessment {{ ui.icon('arrow', class='icon-nudge') }}
+        </button>
+      </div>
+    </form>
+
+    <div id="checker-result"></div>
+
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/checker.js') }}"></script>
+{% endblock %}

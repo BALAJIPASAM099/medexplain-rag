@@ -1,0 +1,59 @@
+{# Shared pieces of the sign-in and register pages. #}
+{% import "components/ui.html" as ui %}
+
+{# One labelled input with its hint and (server-side) error. #}
+{% macro field(name, label, type="text", value="", error=none, hint=none, autocomplete=none, required=true, minlength=none, maxlength=none, autofocus=false) %}
+<div class="field">
+  <label class="field-label" for="{{ name }}">{{ label }}</label>
+  <div class="relative">
+    <input class="input input--lg {{ 'pr-16' if type == 'password' }}" type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value }}"
+           {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+           {% if required %}required{% endif %}
+           {% if minlength %}minlength="{{ minlength }}"{% endif %}
+           {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+           {% if autofocus %}autofocus{% endif %}
+           {% if error %}aria-invalid="true" aria-describedby="{{ name }}-error"{% elif hint %}aria-describedby="{{ name }}-hint"{% endif %}>
+    {% if type == 'password' %}
+      <button class="password-toggle" type="button" data-toggle-password="{{ name }}" aria-pressed="false">Show</button>
+    {% endif %}
+  </div>
+  {% if hint %}<p class="field-hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+  {% if error %}<p class="field-error" id="{{ name }}-error" role="alert">{{ error }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{# Two-pane shell: what you get on the left, the form (call block) on the right. #}
+{% macro shell(eyebrow, title, lede) %}
+<main class="page" id="main">
+  <div class="mx-auto grid w-full max-w-[1040px] items-stretch gap-6 lg:grid-cols-[.95fr_1.05fr]">
+
+    <aside class="cta-panel hidden flex-col justify-between gap-10 p-10 lg:flex" data-enter>
+      <div>
+        <p class="eyebrow text-white/60!">MedExplain-RAG</p>
+        <h2 class="display mt-4 text-3xl leading-tight">Health answers that show their work.</h2>
+      </div>
+      <ul class="flex flex-col gap-5 text-sm text-white/80">
+        {% for icon, text in [
+          ('bulb', 'Every suggestion comes with the symptoms and sources behind it.'),
+          ('history', 'Your assessments are saved to your account, with notes and a printable report.'),
+          ('shield', 'Emergency triage is rule-based and runs before any AI model.'),
+        ] %}
+          <li class="flex items-start gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/20 bg-white/10 p-1.5">{{ ui.icon(icon, class='') }}</span>
+            <span class="pt-1">{{ text }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="text-xs text-white/55">Not a diagnosis. Always check with a clinician.</p>
+    </aside>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="eyebrow" data-enter>{{ eyebrow }}</p>
+      <h1 id="auth-title" class="mt-2 font-serif text-3xl tracking-tight text-ink" data-enter>{{ title }}</h1>
+      <p class="mt-2 text-base text-ink-2" data-enter>{{ lede }}</p>
+      {{ caller() }}
+    </section>
+
+  </div>
+</main>
+{% endmacro %}

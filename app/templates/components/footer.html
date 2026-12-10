@@ -1,0 +1,24 @@
+<footer class="site-footer">
+  <div class="mx-auto flex max-w-[1080px] flex-col gap-8 px-6 py-10 md:flex-row md:justify-between">
+    <div class="max-w-md">
+      <p class="font-serif text-lg font-semibold tracking-tight text-ink">MedExplain<span class="text-brand">-RAG</span></p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-3">{{ disclaimer }}</p>
+    </div>
+
+    <nav class="grid grid-cols-2 gap-x-12 gap-y-2 text-sm sm:grid-cols-3" aria-label="Footer">
+      <a class="footer-link" href="{{ url_for('pages.assess') }}">Assess</a>
+      <a class="footer-link" href="{{ url_for('pages.checker') }}">Symptom checker</a>
+      <a class="footer-link" href="{{ url_for('pages.history_page') }}">History</a>
+      <a class="footer-link" href="{{ url_for('pages.medicines') }}">Medicines</a>
+      <a class="footer-link" href="{{ url_for('pages.conditions') }}">Conditions</a>
+      <a class="footer-link" href="{{ url_for('pages.knowledge') }}">Sources</a>
+      <a class="footer-link" href="{{ url_for('pages.about') }}">How it works</a>
+      <a class="footer-link" href="{{ url_for('api.health') }}" data-no-transition>System status</a>
+    </nav>
+  </div>
+  <div class="border-t border-line">
+    <p class="mx-auto max-w-[1080px] px-6 py-4 text-xs text-ink-3">
+      In an emergency, call your local emergency number. This tool cannot help with one.
+    </p>
+  </div>
+</footer>

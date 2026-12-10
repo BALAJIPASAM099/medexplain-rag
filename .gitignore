@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Runtime artefacts: database, secret key, index cache, trained model
+instance/
+
+# Frontend tooling (the built CSS and vendored libraries ARE committed)
+node_modules/
+
+# The pre-restructure app, kept locally for reference only
+legacy/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

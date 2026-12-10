@@ -1,0 +1,262 @@
+/* --- Interaction states, micro-interactions and motion scaffolding ---
+   Everything here animates transform / opacity (or colour) only. */
+
+/* Preflight removes list markers; these lists rely on them. */
+.list, .relief-block ul { list-style: disc; }
+.steps { list-style: decimal; }
+
+/* --- Entrance / scroll-reveal starting states ---------------------------
+   `motion-ok` is set in <head> before first paint, only when the visitor has
+   not asked for reduced motion, so content never flashes and never hides
+   from people who will not get the animation. */
+.motion-ok [data-enter],
+.motion-ok [data-reveal]:not([data-reveal="group"]),
+.motion-ok [data-reveal="group"] > * { opacity: 0; }
+.motion-ok [data-split] { visibility: hidden; }
+
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.split-word > span { display: inline-block; will-change: transform; }
+
+/* --- Buttons ------------------------------------------------------------ */
+.button {
+  position: relative;
+  transition: background var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-spring);
+}
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:active:not(:disabled) { transform: translateY(0) scale(.975); transition-duration: 60ms; }
+.button svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform var(--duration-base) var(--ease-out); }
+.button:hover:not(:disabled) .icon-nudge { transform: translateX(3px); }
+
+.button--primary {
+  background: linear-gradient(180deg, var(--teal-600), var(--teal-700));
+  color: #fff;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .18);
+  overflow: hidden;
+}
+.button--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--teal-600), var(--teal-700));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--teal-600) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+/* A sheen sweeps across on hover. */
+.button--primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.button--primary:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 620ms var(--ease-out); }
+
+.button--lg { padding: 13px var(--space-6); font-size: var(--text-base); border-radius: var(--radius-md); }
+.button--lg svg { width: 17px; height: 17px; }
+
+.button.is-loading { color: transparent !important; pointer-events: none; }
+.button.is-loading::before {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  border: 2px solid color-mix(in srgb, #fff 40%, transparent);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.button:not(.button--primary).is-loading::before {
+  border-color: var(--border-default); border-top-color: var(--brand);
+}
+.button.is-success { background: var(--triage-selfcare-bg); border-color: var(--triage-selfcare-br); color: var(--triage-selfcare-fg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.send-button:active:not(:disabled) { transform: scale(.9); }
+
+/* --- Cards --------------------------------------------------------------- */
+.condition-card, .doc-card, .history-row {
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+.condition-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.med-card:hover { transform: translateY(-3px) scale(1.005); }
+.tag--link { transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-spring); }
+.tag--link:hover { transform: translateY(-1px); }
+
+/* Spotlight: a soft light follows the pointer across the surface. */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
+              color-mix(in srgb, var(--teal-400) 16%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+[data-spotlight]:hover::before { opacity: 1; }
+
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+
+/* --- Tabs: one thumb slides under the active tab ------------------------- */
+.tabs { position: relative; }
+.tab { position: relative; z-index: 1; }
+.tabs.has-thumb .tab.is-active { background: transparent; box-shadow: none; }
+.tab-thumb {
+  position: absolute; top: var(--space-1); bottom: var(--space-1); left: var(--space-1);
+  width: 0; z-index: 0;
+  background: var(--bg-surface);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-xs);
+  pointer-events: none;
+}
+.tab .tab-count {
+  display: inline-grid; place-items: center;
+  min-width: 15px; height: 15px; margin-left: 4px; padding: 0 4px;
+  font-family: var(--font-mono); font-size: 9px;
+  background: var(--brand-subtle); color: var(--brand-text);
+  border-radius: var(--radius-full);
+}
+
+/* Meters grow from the left with a transform, never by animating width. */
+.meter-fill, .breakdown-bar i, .contribution-bar i, .dist-seg, .spark-bar i { transform-origin: 0 50%; }
+.meter-fill { transition: none; }
+
+/* --- Form fields: default / hover / focus / invalid / disabled ----------- */
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field-label {
+  font-size: var(--text-2xs); font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.input {
+  width: 100%;
+  padding: 8px var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+.input:hover:not(:disabled) { border-color: var(--border-default); }
+.input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent); background: var(--bg-surface); }
+.input:disabled { opacity: .55; cursor: not-allowed; }
+textarea.input { resize: vertical; min-height: 64px; }
+
+[aria-invalid="true"],
+.input[aria-invalid="true"] {
+  border-color: var(--triage-emergency-dot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red-500) 14%, transparent);
+}
+.field-error {
+  display: flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 500;
+  letter-spacing: normal; text-transform: none;
+  color: var(--triage-emergency-fg);
+}
+.field-error::before { content: '!'; display: grid; place-items: center; width: 14px; height: 14px; flex-shrink: 0; font-size: 10px; font-weight: 700; color: #fff; background: var(--triage-emergency-dot); border-radius: 50%; }
+.field-hint { font-size: var(--text-2xs); color: var(--text-tertiary); letter-spacing: normal; text-transform: none; font-weight: 400; }
+.is-shaking { animation: shake .38s var(--ease-out); }
+@keyframes shake {
+  20% { transform: translateX(-5px); } 40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); } 80% { transform: translateX(2px); }
+}
+
+.composer-row.is-dragover {
+  border-color: var(--brand); border-style: dashed;
+  background: var(--brand-subtle);
+}
+.composer-meta {
+  display: flex; justify-content: space-between; gap: var(--space-3);
+  margin-top: 6px; padding: 0 var(--space-1);
+  font-size: var(--text-2xs); color: var(--text-tertiary);
+}
+.char-count { font-family: var(--font-mono); }
+.char-count.is-over { color: var(--triage-emergency-fg); font-weight: 600; }
+
+/* --- Toast variants ------------------------------------------------------ */
+.toast {
+  display: flex; align-items: center; gap: var(--space-2);
+  top: calc(var(--topbar-height) + 14px); bottom: auto;
+  left: 0; right: 0; margin-inline: auto; width: fit-content; max-width: min(92vw, 520px);
+  transform: none; animation: none;
+}
+.toast::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--slate-400); }
+.toast--success::before { background: var(--green-500); }
+.toast--error::before { background: var(--red-500); }
+
+/* GSAP drives the modal; the CSS keyframe would fight it. */
+.motion-ok .modal-panel { animation: none; }
+
+/* --- History insights ----------------------------------------------------- */
+.insights {
+  display: grid; gap: var(--space-3);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+}
+.insight {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+.insight-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.insight-head h2 { font-size: var(--text-2xs); font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--text-tertiary); }
+.insight-head span { font-size: var(--text-2xs); color: var(--text-tertiary); }
+.kpi { display: flex; align-items: baseline; gap: var(--space-2); }
+.kpi strong { font-family: var(--font-mono); font-size: var(--text-4xl); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.kpi span { font-size: var(--text-sm); color: var(--text-secondary); }
+
+.dist { display: flex; height: 10px; gap: 2px; border-radius: var(--radius-full); overflow: hidden; background: var(--track); }
+.dist-seg { height: 100%; min-width: 3px; }
+.dist-seg--emergency { background: var(--triage-emergency-dot); }
+.dist-seg--urgent    { background: var(--triage-urgent-dot); }
+.dist-seg--routine   { background: var(--triage-routine-dot); }
+.dist-seg--self-care { background: var(--triage-selfcare-dot); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--space-3); font-size: var(--text-xs); color: var(--text-secondary); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.legend b { margin-left: auto; font-family: var(--font-mono); font-weight: 500; color: var(--text-primary); }
+
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 72px; }
+.spark-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; border-radius: 3px; position: relative; }
+.spark-bar i { display: block; width: 100%; min-height: 2px; background: var(--track); border-radius: 3px; transform-origin: 50% 100%; }
+.spark-bar.has-value i { background: linear-gradient(180deg, var(--teal-400), var(--teal-600)); }
+.spark-bar:hover i { filter: brightness(1.12); }
+.spark-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--text-tertiary); }
+
+.note-editor { display: flex; flex-direction: column; gap: var(--space-2); }
+.note-editor-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.history-note {
+  font-size: var(--text-xs); color: var(--text-secondary);
+  padding: 6px var(--space-3);
+  border-left: 2px solid var(--brand-border);
+  background: var(--bg-sunken);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  overflow-wrap: anywhere;
+}
+.modal-foot {
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* --- Error page ----------------------------------------------------------- */
+.error-code {
+  font-family: var(--font-serif); font-weight: 600; line-height: 1.05;
+  font-size: clamp(96px, 22vw, 190px); letter-spacing: -.05em;
+  background: linear-gradient(180deg, var(--teal-500), color-mix(in srgb, var(--teal-700) 30%, transparent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* --- Layout corrections --------------------------------------------------- */
+/* The rail spans all three steps; steps stack in the second column. */
+.chain-rail { grid-column: 1; grid-row: 1 / span 3; }
+.chain-step { grid-column: 2; }
+
+/* Scrolling flex columns must not squash their children. */
+.modal-body > * { flex-shrink: 0; }
+
+.tab { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding-inline: 4px; }

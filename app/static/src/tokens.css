@@ -1,0 +1,164 @@
+/* Design tokens: raw palette and role-based aliases.
+   Type, radius, shadow and easing scales live in the @theme block of main.css
+   so Tailwind utilities and hand-written components share one source. */
+
+/* --- PRIMITIVES --- */
+:root {
+  /* — Neutrals (slate) — */
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  /* — Brand (teal) — */
+  --teal-50:  #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-200: #99f6e4;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  --teal-900: #134e4a;
+
+  /* — Status — */
+  --red-50:   #fef2f2;  --red-200: #fecaca;  --red-500: #ef4444;  --red-600: #dc2626;  --red-700: #b91c1c;
+  --amber-50: #fffbeb;  --amber-200:#fde68a;  --amber-500:#f59e0b;  --amber-600:#d97706;  --amber-700:#b45309;
+  --blue-50:  #eff6ff;  --blue-200: #bfdbfe;  --blue-500: #3b82f6;  --blue-600: #2563eb;  --blue-700: #1d4ed8;
+  --green-50: #f0fdf4;  --green-200:#bbf7d0;  --green-500:#22c55e;  --green-600:#16a34a;  --green-700:#15803d;
+  --violet-50:#f5f3ff;  --violet-200:#ddd6fe; --violet-500:#8b5cf6; --violet-600:#7c3aed;
+
+  /* — Spacing (4px grid) — */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  --radius-full: 999px;
+
+  /* — Line height — */
+  --leading-tight: 1.25;
+  --leading-snug:  1.45;
+  --leading-normal:1.62;
+
+  /* — Motion — */
+  --duration-fast: 130ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+
+  /* — Layout — */
+  --topbar-height: 60px;
+  --inspector-width: 420px;
+  --content-max: 760px;
+}
+
+/* --- SEMANTIC TOKENS — light --- */
+:root,
+[data-theme="light"] {
+  --bg-canvas:   var(--slate-100);
+  --bg-surface:  #ffffff;
+  --bg-raised:   #ffffff;
+  --bg-sunken:   var(--slate-50);
+  --bg-inset:    var(--slate-100);
+  --bg-hover:    var(--slate-100);
+
+  --text-primary:   var(--slate-900);
+  --text-secondary: var(--slate-600);
+  --text-tertiary:  var(--slate-500);
+  --text-inverse:   #ffffff;
+
+  --border-subtle: var(--slate-200);
+  --border-default:var(--slate-300);
+  --border-strong: var(--slate-400);
+
+  --brand:        var(--teal-700);
+  --brand-hover:  var(--teal-800);
+  --brand-subtle: var(--teal-50);
+  --brand-border: var(--teal-200);
+  --brand-text:   var(--teal-800);
+
+  --triage-emergency-bg: var(--red-50);
+  --triage-emergency-fg: var(--red-700);
+  --triage-emergency-br: var(--red-200);
+  --triage-emergency-dot:var(--red-500);
+
+  --triage-urgent-bg: var(--amber-50);
+  --triage-urgent-fg: var(--amber-700);
+  --triage-urgent-br: var(--amber-200);
+  --triage-urgent-dot:var(--amber-500);
+
+  --triage-routine-bg: var(--blue-50);
+  --triage-routine-fg: var(--blue-700);
+  --triage-routine-br: var(--blue-200);
+  --triage-routine-dot:var(--blue-500);
+
+  --triage-selfcare-bg: var(--green-50);
+  --triage-selfcare-fg: var(--green-700);
+  --triage-selfcare-br: var(--green-200);
+  --triage-selfcare-dot:var(--green-500);
+
+  --accent-image: var(--violet-600);
+  --accent-image-bg: var(--violet-50);
+  --accent-image-br: var(--violet-200);
+
+  --bubble-user-bg: var(--teal-700);
+  --bubble-user-fg: #ffffff;
+  --track: var(--slate-200);
+}
+
+/* --- SEMANTIC TOKENS — dark --- */
+[data-theme="dark"] {
+  --bg-canvas:   var(--slate-950);
+  --bg-surface:  #0b1220;
+  --bg-raised:   #131c2e;
+  --bg-sunken:   #080e1a;
+  --bg-inset:    #16203450;
+  --bg-hover:    #1c273c;
+
+  --text-primary:   var(--slate-100);
+  --text-secondary: var(--slate-400);
+  --text-tertiary:  var(--slate-500);
+  --text-inverse:   var(--slate-950);
+
+  --border-subtle: #1e293b;
+  --border-default:#2b3a51;
+  --border-strong: var(--slate-600);
+
+  --brand:        var(--teal-400);
+  --brand-hover:  var(--teal-300);
+  --brand-subtle: #0d2b2a;
+  --brand-border: #1a4c48;
+  --brand-text:   var(--teal-300);
+
+  --triage-emergency-bg: #2a1214; --triage-emergency-fg: #fca5a5;
+  --triage-emergency-br: #5f2226; --triage-emergency-dot: var(--red-500);
+
+  --triage-urgent-bg: #2a1f0c; --triage-urgent-fg: #fcd34d;
+  --triage-urgent-br: #5c421a; --triage-urgent-dot: var(--amber-500);
+
+  --triage-routine-bg: #101f38; --triage-routine-fg: #93c5fd;
+  --triage-routine-br: #1e3f6e; --triage-routine-dot: var(--blue-500);
+
+  --triage-selfcare-bg: #0d2318; --triage-selfcare-fg: #86efac;
+  --triage-selfcare-br: #1a4a30; --triage-selfcare-dot: var(--green-500);
+
+  --accent-image: #c4b5fd;
+  --accent-image-bg: #1e1b38;
+  --accent-image-br: #3d3470;
+
+  --bubble-user-bg: var(--teal-600);
+  --bubble-user-fg: #f0fdfa;
+  --track: #223049;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
+}

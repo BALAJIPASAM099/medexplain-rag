@@ -1,0 +1,599 @@
+[
+  {
+    "id": "med-001",
+    "name": "Paracetamol (Acetaminophen)",
+    "category": "Pain and fever",
+    "drug_class": "Analgesic / antipyretic",
+    "availability": "otc",
+    "common_brands": ["Crocin", "Dolo 650", "Calpol", "Tylenol", "Panadol"],
+    "treats": ["fever", "headache", "body aches", "muscle aches", "sore throat", "back pain", "chills"],
+    "conditions": ["Fever", "Influenza", "Common cold", "Tension headache", "Migraine", "COVID-19", "Pharyngitis", "Low back pain"],
+    "how_it_works": "Reduces fever and dulls pain signalling in the central nervous system. It does not reduce inflammation, so it will not help swelling.",
+    "adult_dose": "500-1000 mg every 4-6 hours as needed. Do not exceed 4000 mg (4 g) in 24 hours.",
+    "child_dose": "Weight-based, typically 15 mg/kg per dose. Use the syrup and the measuring device supplied, and confirm the dose with a pharmacist.",
+    "do_not_use_if": [
+      "You have severe liver disease",
+      "You are already taking another product containing paracetamol"
+    ],
+    "cautions": [
+      "Many cold and flu combination sachets already contain paracetamol - doubling up is the most common cause of accidental overdose",
+      "Regular heavy alcohol use lowers the safe daily limit",
+      "Low body weight or malnutrition lowers the safe daily limit"
+    ],
+    "interactions": ["Warfarin (regular use may raise INR)", "Other paracetamol-containing products"],
+    "side_effects": ["Uncommon at label doses", "Rash in rare allergic reactions"],
+    "stop_and_seek_help": [
+      "You think you have taken more than the daily maximum - go to hospital even if you feel completely fine, because liver damage is silent at first",
+      "Yellowing of the skin or eyes",
+      "Fever lasting more than three days despite treatment"
+    ],
+    "source": "WHO Model List of Essential Medicines; NHS - Paracetamol for adults"
+  },
+  {
+    "id": "med-002",
+    "name": "Ibuprofen",
+    "category": "Pain and fever",
+    "drug_class": "NSAID (non-steroidal anti-inflammatory)",
+    "availability": "otc",
+    "common_brands": ["Brufen", "Advil", "Nurofen", "Combiflam (with paracetamol)"],
+    "treats": ["fever", "headache", "body aches", "muscle aches", "back pain", "pain", "swelling", "redness", "sore throat"],
+    "conditions": ["Fever", "Influenza", "Tension headache", "Migraine", "Low back pain", "Common cold"],
+    "how_it_works": "Blocks prostaglandin production, reducing pain, fever and inflammation. Unlike paracetamol it does reduce swelling.",
+    "adult_dose": "200-400 mg every 4-6 hours with or after food. Do not exceed 1200 mg in 24 hours without medical advice.",
+    "child_dose": "Weight-based. Not for infants under 3 months. Confirm with a pharmacist.",
+    "do_not_use_if": [
+      "You have or have had a stomach ulcer or gastrointestinal bleeding",
+      "You have severe kidney disease or heart failure",
+      "You are in the third trimester of pregnancy",
+      "Aspirin or another NSAID has ever triggered your asthma, wheeze or hives"
+    ],
+    "cautions": [
+      "Always take with or after food",
+      "Can worsen asthma in a minority of people",
+      "Avoid if dehydrated, since NSAIDs plus dehydration strain the kidneys",
+      "Avoid combining with another NSAID including aspirin"
+    ],
+    "interactions": ["Anticoagulants such as warfarin", "Other NSAIDs", "ACE inhibitors and diuretics", "Lithium", "Methotrexate"],
+    "side_effects": ["Indigestion and stomach pain", "Nausea", "Raised blood pressure with prolonged use"],
+    "stop_and_seek_help": [
+      "Black or tarry stools, or vomiting blood or material like coffee grounds",
+      "Severe stomach pain",
+      "Wheeze, swelling of the face, or a widespread rash"
+    ],
+    "source": "NICE CKS - NSAIDs; WHO Model List of Essential Medicines"
+  },
+  {
+    "id": "med-003",
+    "name": "Aspirin (acetylsalicylic acid)",
+    "category": "Pain and fever",
+    "drug_class": "NSAID / antiplatelet",
+    "availability": "otc",
+    "common_brands": ["Disprin", "Ecosprin", "Bayer Aspirin"],
+    "treats": ["headache", "body aches", "muscle aches", "fever"],
+    "conditions": ["Tension headache", "Fever"],
+    "how_it_works": "An NSAID that also reduces platelet stickiness, which is why low doses are used long-term for cardiovascular protection under medical supervision.",
+    "adult_dose": "300-600 mg every 4-6 hours with food, maximum 4 g in 24 hours. Low-dose cardiac aspirin is a different regimen prescribed by a clinician.",
+    "child_dose": "Not to be used. See the warning below.",
+    "do_not_use_if": [
+      "The person is under 16 years old - aspirin is linked to Reye's syndrome, a rare but often fatal liver and brain injury",
+      "You have a stomach ulcer or a bleeding disorder",
+      "You are pregnant or breastfeeding",
+      "You have aspirin-sensitive asthma"
+    ],
+    "cautions": [
+      "Paracetamol or ibuprofen is almost always the better choice for everyday pain and fever",
+      "Increases bleeding risk, which matters before dental work or surgery"
+    ],
+    "interactions": ["Anticoagulants", "Other NSAIDs", "Methotrexate", "Some diabetes medicines"],
+    "side_effects": ["Stomach irritation", "Increased bruising or bleeding", "Ringing in the ears at high doses"],
+    "stop_and_seek_help": [
+      "Black or tarry stools, or vomiting blood",
+      "Ringing in the ears or reduced hearing",
+      "Wheeze or facial swelling"
+    ],
+    "source": "MHRA Drug Safety Update - Aspirin and Reye's syndrome; NHS"
+  },
+  {
+    "id": "med-004",
+    "name": "Oral Rehydration Salts (ORS)",
+    "category": "Digestive",
+    "drug_class": "Rehydration therapy",
+    "availability": "otc",
+    "common_brands": ["ORS Electral", "WHO-ORS", "Dioralyte", "Pedialyte"],
+    "treats": ["diarrhea", "vomiting", "dehydration", "thirst", "dark urine", "dry mouth", "nausea"],
+    "conditions": ["Gastroenteritis", "Dehydration"],
+    "how_it_works": "Supplies glucose and sodium in the exact ratio that drives water absorption across the gut wall. Plain water does not replace lost salts and can dilute them further.",
+    "adult_dose": "One sachet dissolved in the stated volume of clean water, taken in small frequent sips. Typically 200-400 ml after each loose stool.",
+    "child_dose": "Weight-based, given by spoon or syringe in small frequent amounts. This is the single most important treatment for childhood diarrhoea.",
+    "do_not_use_if": [
+      "The person cannot keep any fluid down at all - they need medical care for intravenous fluids"
+    ],
+    "cautions": [
+      "Make up with the exact volume of water stated - too concentrated is dangerous",
+      "Use clean or boiled and cooled water",
+      "Discard any made-up solution after 24 hours"
+    ],
+    "interactions": ["None significant"],
+    "side_effects": ["Mild nausea if drunk too quickly"],
+    "stop_and_seek_help": [
+      "Blood in the stool",
+      "No urine passed for eight hours, sunken eyes, or confusion",
+      "Unable to keep fluids down for more than a day"
+    ],
+    "source": "WHO - Oral Rehydration Therapy; UNICEF Diarrhoea Treatment Guidelines"
+  },
+  {
+    "id": "med-005",
+    "name": "Loperamide",
+    "category": "Digestive",
+    "drug_class": "Antimotility agent",
+    "availability": "otc",
+    "common_brands": ["Imodium", "Eldoper"],
+    "treats": ["diarrhea"],
+    "conditions": ["Gastroenteritis"],
+    "how_it_works": "Slows gut movement so more water is reabsorbed. It treats the symptom, not the cause, and does not shorten the illness.",
+    "adult_dose": "4 mg initially, then 2 mg after each loose stool. Maximum 16 mg in 24 hours, and no more than 48 hours without medical advice.",
+    "child_dose": "Not recommended under 12 years without medical advice.",
+    "do_not_use_if": [
+      "There is blood or mucus in the stool",
+      "You have a high fever with the diarrhoea",
+      "You have or may have dysentery, or inflammatory bowel disease in a flare"
+    ],
+    "cautions": [
+      "Rehydration with ORS matters far more than stopping the diarrhoea",
+      "Trapping an infection in the gut can make some illnesses worse",
+      "Never exceed the stated dose - high doses cause dangerous heart rhythm problems"
+    ],
+    "interactions": ["Some antibiotics and antifungals", "Medicines that prolong the QT interval"],
+    "side_effects": ["Constipation", "Abdominal cramps", "Dizziness"],
+    "stop_and_seek_help": [
+      "Diarrhoea persists beyond 48 hours of treatment",
+      "Blood appears in the stool, or fever develops",
+      "The abdomen becomes swollen or severely painful"
+    ],
+    "source": "NICE CKS - Diarrhoea (adults); MHRA loperamide safety advice"
+  },
+  {
+    "id": "med-006",
+    "name": "Antacids (calcium carbonate / magnesium hydroxide)",
+    "category": "Digestive",
+    "drug_class": "Antacid",
+    "availability": "otc",
+    "common_brands": ["Gelusil", "Digene", "Tums", "Maalox", "Rennie"],
+    "treats": ["stomach pain", "abdominal cramps", "nausea"],
+    "conditions": ["Gastroenteritis"],
+    "how_it_works": "Neutralises stomach acid on contact, giving relief within minutes but lasting only a few hours.",
+    "adult_dose": "As directed on the label, usually after meals and at bedtime.",
+    "child_dose": "Check with a pharmacist before giving to children.",
+    "do_not_use_if": [
+      "You have severe kidney disease (magnesium and aluminium accumulate)"
+    ],
+    "cautions": [
+      "Separate from other medicines by two hours, since antacids reduce absorption of many drugs",
+      "Frequent need for antacids should be assessed rather than self-treated indefinitely"
+    ],
+    "interactions": ["Antibiotics such as tetracyclines and quinolones", "Iron supplements", "Thyroid medication"],
+    "side_effects": ["Constipation with calcium", "Loose stools with magnesium"],
+    "stop_and_seek_help": [
+      "Difficulty or pain on swallowing",
+      "Unintentional weight loss",
+      "Vomiting blood, or black stools",
+      "Symptoms that persist beyond two weeks"
+    ],
+    "source": "NICE CKS - Dyspepsia; WHO Model Formulary"
+  },
+  {
+    "id": "med-007",
+    "name": "Cetirizine",
+    "category": "Allergy",
+    "drug_class": "Second-generation antihistamine",
+    "availability": "otc",
+    "common_brands": ["Cetzine", "Zyrtec", "Alerid"],
+    "treats": ["sneezing", "runny nose", "itchy eyes", "watery eyes", "itchy nose", "itching", "hives", "rash", "nasal congestion"],
+    "conditions": ["Allergic rhinitis", "Urticaria", "Eczema"],
+    "how_it_works": "Blocks histamine, the chemical released in allergic reactions that causes itch, sneezing and swelling.",
+    "adult_dose": "10 mg once daily.",
+    "child_dose": "Age-dependent, typically 2.5-5 mg for younger children. Confirm with a pharmacist.",
+    "do_not_use_if": [
+      "You have severe kidney disease without dose adjustment"
+    ],
+    "cautions": [
+      "Causes drowsiness in a minority of people - see how it affects you before driving",
+      "Alcohol increases any drowsiness",
+      "An antihistamine is not a substitute for adrenaline in a severe allergic reaction"
+    ],
+    "interactions": ["Alcohol", "Other sedating medicines"],
+    "side_effects": ["Drowsiness", "Dry mouth", "Headache"],
+    "stop_and_seek_help": [
+      "Swelling of the face, lips, tongue or throat",
+      "Difficulty breathing or wheeze",
+      "Hives spreading rapidly over the body"
+    ],
+    "source": "ARIA Guidelines; WHO Model List of Essential Medicines"
+  },
+  {
+    "id": "med-008",
+    "name": "Loratadine",
+    "category": "Allergy",
+    "drug_class": "Second-generation antihistamine",
+    "availability": "otc",
+    "common_brands": ["Claritin", "Lorfast", "Alaspan"],
+    "treats": ["sneezing", "runny nose", "itchy eyes", "watery eyes", "itching", "hives", "rash"],
+    "conditions": ["Allergic rhinitis", "Urticaria"],
+    "how_it_works": "Blocks histamine with less sedation than older antihistamines, making it a good daytime option.",
+    "adult_dose": "10 mg once daily.",
+    "child_dose": "Age-dependent. Confirm with a pharmacist.",
+    "do_not_use_if": ["You have severe liver disease without dose adjustment"],
+    "cautions": [
+      "Less sedating than cetirizine for most people, so often preferred if you need to drive or work",
+      "Not a treatment for a severe allergic reaction"
+    ],
+    "interactions": ["Few significant interactions"],
+    "side_effects": ["Headache", "Dry mouth", "Occasional drowsiness"],
+    "stop_and_seek_help": [
+      "Facial or throat swelling",
+      "Difficulty breathing"
+    ],
+    "source": "ARIA Guidelines; NHS - Loratadine"
+  },
+  {
+    "id": "med-009",
+    "name": "Saline nasal spray or rinse",
+    "category": "Cold and congestion",
+    "drug_class": "Non-medicated nasal care",
+    "availability": "otc",
+    "common_brands": ["Nasoclear", "Sterimar", "NeilMed"],
+    "treats": ["stuffy nose", "runny nose", "nasal congestion", "congestion", "sneezing"],
+    "conditions": ["Common cold", "Allergic rhinitis", "Influenza", "COVID-19"],
+    "how_it_works": "Salt water thins mucus and physically washes away irritants and allergens. No active drug, so it can be used as often as needed.",
+    "adult_dose": "One to two sprays per nostril as often as required, or rinse as directed.",
+    "child_dose": "Safe for children including infants, using an age-appropriate product.",
+    "do_not_use_if": ["You have had recent nasal or sinus surgery, unless advised by your surgeon"],
+    "cautions": [
+      "Use clean, boiled and cooled, or distilled water for rinses - never untreated tap water",
+      "Clean the device after every use"
+    ],
+    "interactions": ["None"],
+    "side_effects": ["Mild stinging", "Temporary ear fullness"],
+    "stop_and_seek_help": ["Facial pain with fever lasting more than ten days", "Nosebleeds that will not stop"],
+    "source": "AAFP - Nasal Irrigation; NICE CKS Sinusitis"
+  },
+  {
+    "id": "med-010",
+    "name": "Xylometazoline / oxymetazoline nasal spray",
+    "category": "Cold and congestion",
+    "drug_class": "Topical decongestant",
+    "availability": "otc",
+    "common_brands": ["Otrivin", "Nasivion", "Afrin"],
+    "treats": ["stuffy nose", "nasal congestion", "congestion"],
+    "conditions": ["Common cold", "Allergic rhinitis", "Influenza"],
+    "how_it_works": "Constricts swollen blood vessels in the nose, opening the airway within minutes.",
+    "adult_dose": "One spray per nostril, up to twice or three times daily. Do not use for more than five to seven consecutive days.",
+    "child_dose": "Paediatric strengths only, and not for infants. Ask a pharmacist.",
+    "do_not_use_if": [
+      "You have uncontrolled high blood pressure, heart disease, or glaucoma",
+      "You take or recently took an MAOI antidepressant"
+    ],
+    "cautions": [
+      "Using it beyond about a week causes rebound congestion, where the nose blocks worse than before and becomes dependent on the spray",
+      "Saline is the safer option for longer-term use"
+    ],
+    "interactions": ["MAOI antidepressants", "Other stimulant decongestants"],
+    "side_effects": ["Nasal stinging or dryness", "Sneezing", "Rebound congestion with overuse"],
+    "stop_and_seek_help": ["Palpitations", "Severe headache", "Congestion that worsens once you stop"],
+    "source": "NICE CKS - Common Cold; MHRA nasal decongestant guidance"
+  },
+  {
+    "id": "med-011",
+    "name": "Honey and warm fluids",
+    "category": "Cold and congestion",
+    "drug_class": "Non-drug self-care",
+    "availability": "otc",
+    "common_brands": [],
+    "treats": ["cough", "sore throat", "mucus", "night cough"],
+    "conditions": ["Common cold", "Bronchitis", "Pharyngitis", "Influenza"],
+    "how_it_works": "Coats and soothes the throat and reduces cough frequency. Trial evidence puts it on a par with over-the-counter cough syrups, with fewer downsides.",
+    "adult_dose": "One to two teaspoons, alone or in warm water, as often as needed.",
+    "child_dose": "Suitable from one year of age.",
+    "do_not_use_if": [
+      "The child is under 12 months old - honey carries a risk of infant botulism"
+    ],
+    "cautions": [
+      "Counts toward sugar intake, which matters in diabetes",
+      "It soothes, it does not treat an infection"
+    ],
+    "interactions": ["None"],
+    "side_effects": ["None significant"],
+    "stop_and_seek_help": [
+      "Cough lasting more than three weeks",
+      "Coughing up blood",
+      "Breathlessness or chest pain"
+    ],
+    "source": "NICE NG120 - Cough (acute); WHO guidance on honey for cough"
+  },
+  {
+    "id": "med-012",
+    "name": "Dextromethorphan",
+    "category": "Cold and congestion",
+    "drug_class": "Cough suppressant (antitussive)",
+    "availability": "otc",
+    "common_brands": ["Benadryl DR", "Robitussin DM", "Delsym"],
+    "treats": ["cough", "night cough"],
+    "conditions": ["Common cold", "Bronchitis"],
+    "how_it_works": "Raises the cough threshold in the brainstem. Useful only for a dry cough that is disturbing sleep.",
+    "adult_dose": "As directed on the label, usually 10-20 mg every 4-6 hours.",
+    "child_dose": "Not recommended under 6 years. Ask a pharmacist for older children.",
+    "do_not_use_if": [
+      "You are taking an MAOI antidepressant, or stopped one within two weeks",
+      "You have a productive cough where clearing mucus matters"
+    ],
+    "cautions": [
+      "Evidence of benefit is modest at best",
+      "Frequently combined with paracetamol in cold remedies - check the label before adding more paracetamol",
+      "Misuse at high doses is dangerous"
+    ],
+    "interactions": ["MAOIs", "SSRIs and other serotonergic drugs", "Some antidepressants"],
+    "side_effects": ["Drowsiness", "Dizziness", "Nausea"],
+    "stop_and_seek_help": ["Cough beyond three weeks", "Coughing blood", "Breathlessness or wheeze"],
+    "source": "NICE NG120; MHRA cough and cold medicine guidance"
+  },
+  {
+    "id": "med-013",
+    "name": "Throat lozenges / benzydamine spray",
+    "category": "Cold and congestion",
+    "drug_class": "Topical analgesic / antiseptic",
+    "availability": "otc",
+    "common_brands": ["Strepsils", "Difflam", "Vicks"],
+    "treats": ["sore throat", "difficulty swallowing", "hoarseness", "cough"],
+    "conditions": ["Pharyngitis", "Common cold", "Influenza"],
+    "how_it_works": "Numbs and soothes the throat surface locally, and stimulates saliva which is itself soothing.",
+    "adult_dose": "As directed on the label, typically one lozenge every 2-3 hours.",
+    "child_dose": "Lozenges are a choking risk in young children. Ask a pharmacist.",
+    "do_not_use_if": ["The person is a young child at risk of choking on a lozenge"],
+    "cautions": [
+      "Sugar-free versions are preferable in diabetes",
+      "Relief is temporary and local"
+    ],
+    "interactions": ["None significant"],
+    "side_effects": ["Numbness of the mouth", "Mild stinging with sprays"],
+    "stop_and_seek_help": [
+      "You cannot swallow your own saliva, or you are drooling",
+      "Your voice becomes muffled, or the neck swells",
+      "Sore throat with a high fever lasting beyond a week"
+    ],
+    "source": "NICE NG84 - Sore Throat (acute)"
+  },
+  {
+    "id": "med-014",
+    "name": "Hydrocortisone 1% cream",
+    "category": "Skin",
+    "drug_class": "Topical corticosteroid (mild)",
+    "availability": "otc",
+    "common_brands": ["Dermacort", "Cortaid", "Lacto Calamine HC"],
+    "treats": ["itching", "rash", "redness", "dry skin", "scaly patches"],
+    "conditions": ["Eczema", "Urticaria"],
+    "how_it_works": "A mild steroid that reduces local inflammation, redness and itch.",
+    "adult_dose": "Thin layer to the affected area once or twice daily, for no more than seven days without advice.",
+    "child_dose": "Not for children under 10 without medical advice, and never on the face.",
+    "do_not_use_if": [
+      "The skin is broken, infected, weeping or has pus",
+      "The rash is on the face, groin or armpits, unless a clinician advised it",
+      "You have acne or rosacea in that area"
+    ],
+    "cautions": [
+      "Steroid creams on an infected rash make the infection worse",
+      "Prolonged use thins the skin",
+      "Moisturiser is the foundation of eczema care; steroid is for flares"
+    ],
+    "interactions": ["None significant when used topically and briefly"],
+    "side_effects": ["Local burning or stinging", "Skin thinning with prolonged use"],
+    "stop_and_seek_help": [
+      "The rash spreads, weeps, or develops pus",
+      "Fever accompanies the rash",
+      "A rash of small spots that does not fade when pressed with a glass - this is an emergency"
+    ],
+    "source": "NICE CKS - Eczema; BAD topical steroid guidance"
+  },
+  {
+    "id": "med-015",
+    "name": "Calamine lotion",
+    "category": "Skin",
+    "drug_class": "Topical antipruritic",
+    "availability": "otc",
+    "common_brands": ["Lacto Calamine", "Caladryl"],
+    "treats": ["itching", "rash", "redness", "hives"],
+    "conditions": ["Urticaria", "Eczema", "Rash"],
+    "how_it_works": "Cools the skin as it evaporates and provides a mild astringent effect that eases itch.",
+    "adult_dose": "Apply to the affected area as often as needed.",
+    "child_dose": "Generally suitable for children.",
+    "do_not_use_if": ["The skin is broken or infected"],
+    "cautions": ["Soothes the sensation without treating the cause", "Can be drying with heavy repeated use"],
+    "interactions": ["None"],
+    "side_effects": ["Skin dryness"],
+    "stop_and_seek_help": ["Rash with fever", "A rash that does not fade under pressure", "Rapidly spreading rash with swelling"],
+    "source": "NHS - Itching and rashes; WHO Model Formulary"
+  },
+  {
+    "id": "med-016",
+    "name": "Antiseptic solution (povidone-iodine / chlorhexidine)",
+    "category": "Skin",
+    "drug_class": "Topical antiseptic",
+    "availability": "otc",
+    "common_brands": ["Betadine", "Savlon", "Dettol"],
+    "treats": ["wound", "redness", "pus", "swelling"],
+    "conditions": ["Wound infection", "Cellulitis"],
+    "how_it_works": "Reduces bacteria on the skin surface around a minor wound.",
+    "adult_dose": "Clean the wound with running water first, then apply as directed and cover.",
+    "child_dose": "Generally suitable; avoid iodine products in neonates.",
+    "do_not_use_if": [
+      "You have a thyroid disorder (iodine products)",
+      "You are pregnant or breastfeeding (iodine products, without advice)",
+      "The wound is deep, gaping, or caused by an animal or human bite"
+    ],
+    "cautions": [
+      "Antiseptic does not replace medical care for an established infection",
+      "Running water is the most important first step",
+      "Check tetanus vaccination status for any dirty or puncture wound"
+    ],
+    "interactions": ["Iodine may affect thyroid function tests"],
+    "side_effects": ["Stinging", "Skin staining with iodine", "Contact allergy"],
+    "stop_and_seek_help": [
+      "A red streak spreading away from the wound",
+      "Increasing pain, swelling, pus, or fever",
+      "Any wound in someone with diabetes or reduced immunity"
+    ],
+    "source": "NICE NG141 - Cellulitis and Erysipelas; WHO wound care guidance"
+  },
+  {
+    "id": "med-017",
+    "name": "Zinc supplement (for childhood diarrhoea)",
+    "category": "Digestive",
+    "drug_class": "Micronutrient supplement",
+    "availability": "otc",
+    "common_brands": ["Zincovit", "Z&D"],
+    "treats": ["diarrhea"],
+    "conditions": ["Gastroenteritis"],
+    "how_it_works": "Shortens the duration and severity of diarrhoea in children and reduces the chance of it recurring over the following months.",
+    "adult_dose": "Not routinely indicated for adults with acute diarrhoea.",
+    "child_dose": "WHO recommends 20 mg daily for 10-14 days for children over 6 months, and 10 mg daily under 6 months, alongside ORS.",
+    "do_not_use_if": ["The child has a known zinc allergy"],
+    "cautions": [
+      "Given alongside ORS, never instead of it",
+      "Complete the full 10-14 day course even once the diarrhoea settles"
+    ],
+    "interactions": ["Some antibiotics including quinolones and tetracyclines", "Iron supplements"],
+    "side_effects": ["Vomiting if given on an empty stomach", "Metallic taste"],
+    "stop_and_seek_help": ["Blood in the stool", "Signs of dehydration", "Persistent vomiting"],
+    "source": "WHO/UNICEF Joint Statement on Clinical Management of Acute Diarrhoea"
+  },
+  {
+    "id": "med-018",
+    "name": "Menthol / camphor chest rub and steam inhalation",
+    "category": "Cold and congestion",
+    "drug_class": "Non-drug symptomatic relief",
+    "availability": "otc",
+    "common_brands": ["Vicks VapoRub", "Amrutanjan"],
+    "treats": ["cough", "stuffy nose", "congestion", "nasal congestion", "night cough"],
+    "conditions": ["Common cold", "Bronchitis", "Influenza"],
+    "how_it_works": "Menthol creates a sensation of easier breathing by stimulating cold receptors. It does not actually open the airway, but it does make people feel less blocked.",
+    "adult_dose": "Rub on the chest and throat, or inhale steam for 5-10 minutes. Not to be swallowed.",
+    "child_dose": "Not for infants under 2 years. Never apply under the nose of a young child.",
+    "do_not_use_if": [
+      "The person is under 2 years old",
+      "The skin is broken or irritated",
+      "You have asthma that is triggered by strong smells"
+    ],
+    "cautions": [
+      "Steam inhalation carries a real scald risk, particularly with children - many guidelines now advise against it for this reason",
+      "Never apply to the nostrils or inside the nose"
+    ],
+    "interactions": ["None"],
+    "side_effects": ["Skin irritation", "Airway irritation in sensitive people"],
+    "stop_and_seek_help": ["Wheeze or breathlessness", "Cough beyond three weeks"],
+    "source": "NICE CKS - Common Cold; NHS burns prevention guidance"
+  },
+  {
+    "id": "med-019",
+    "name": "Antibiotics (amoxicillin, azithromycin, and others)",
+    "category": "Prescription only",
+    "drug_class": "Antibacterial",
+    "availability": "prescription",
+    "common_brands": [],
+    "treats": [],
+    "conditions": ["Pneumonia", "Urinary tract infection", "Cellulitis", "Strep throat"],
+    "how_it_works": "Kills or halts bacteria. It has no effect whatsoever on viruses, which cause most colds, sore throats, flu and acute bronchitis.",
+    "adult_dose": "Determined by a clinician based on the infection, its site, your kidney function, allergies and local resistance patterns.",
+    "child_dose": "Weight-based and prescriber-determined.",
+    "why_prescription": "Choosing an antibiotic requires identifying that the infection is bacterial, which needs examination and often testing. The wrong drug, dose or duration fails to treat the infection and drives antimicrobial resistance. Leftover antibiotics from a previous illness are a common and dangerous shortcut.",
+    "do_not_use_if": ["You do not have a prescription for this specific illness"],
+    "cautions": [
+      "Green or yellow mucus indicates immune activity, not bacterial infection",
+      "Taking someone else's antibiotics, or leftovers from a previous course, risks masking a serious infection and causing resistance",
+      "Always complete the course exactly as prescribed"
+    ],
+    "interactions": ["Varies widely by agent", "Many interact with alcohol, oral contraceptives, or anticoagulants"],
+    "side_effects": ["Diarrhoea", "Nausea", "Thrush", "Allergic reactions including anaphylaxis"],
+    "stop_and_seek_help": [
+      "Rash, facial swelling or difficulty breathing after a dose",
+      "Severe or bloody diarrhoea during or after a course"
+    ],
+    "source": "WHO - Antimicrobial Resistance; NICE NG15 Antimicrobial Stewardship"
+  },
+  {
+    "id": "med-020",
+    "name": "Salbutamol reliever inhaler",
+    "category": "Prescription only",
+    "drug_class": "Short-acting beta-2 agonist bronchodilator",
+    "availability": "prescription",
+    "common_brands": ["Asthalin", "Ventolin"],
+    "treats": [],
+    "conditions": ["Asthma"],
+    "how_it_works": "Relaxes the muscle around the airways within minutes, relieving wheeze and breathlessness during an asthma attack.",
+    "adult_dose": "Prescribed individually and recorded in your personal asthma action plan.",
+    "child_dose": "Prescriber-determined, usually with a spacer.",
+    "why_prescription": "Breathlessness and wheeze have many causes, several of them serious. Asthma needs to be diagnosed, and treatment needs a preventer inhaler and an action plan alongside the reliever. Relying on a reliever alone is associated with worse outcomes and with deaths.",
+    "do_not_use_if": ["It has not been prescribed for you"],
+    "cautions": [
+      "Needing a reliever more than twice a week means your asthma is not controlled - that warrants a review, not just more reliever",
+      "If a reliever is not working during an attack, that is an emergency"
+    ],
+    "interactions": ["Beta-blockers", "Some diuretics"],
+    "side_effects": ["Tremor", "Palpitations", "Headache"],
+    "stop_and_seek_help": [
+      "You cannot speak in full sentences",
+      "Your reliever is not helping",
+      "Your lips or fingers turn blue - call emergency services"
+    ],
+    "source": "GINA - Global Strategy for Asthma Management and Prevention"
+  },
+  {
+    "id": "med-021",
+    "name": "Adrenaline auto-injector",
+    "category": "Prescription only",
+    "drug_class": "Adrenergic agonist (emergency)",
+    "availability": "prescription",
+    "common_brands": ["EpiPen", "Jext", "Adrenaline auto-injector"],
+    "treats": [],
+    "conditions": ["Anaphylaxis"],
+    "how_it_works": "Reverses the airway swelling and circulatory collapse of anaphylaxis within minutes. It is the only treatment that works; antihistamines do not.",
+    "adult_dose": "Prescribed by device and body weight. Injected into the outer thigh at the first sign of anaphylaxis.",
+    "child_dose": "Weight-based device strength, prescriber-determined.",
+    "why_prescription": "It is prescribed to people with a diagnosed severe allergy, together with training on when and how to use it. If you have had a severe allergic reaction, you need an allergy assessment and your own device.",
+    "do_not_use_if": ["There is no other situation - in suspected anaphylaxis, use it. Delay is the main cause of death."],
+    "cautions": [
+      "Give adrenaline first, before any antihistamine",
+      "Always call emergency services afterwards, even if the person improves - reactions can rebound hours later",
+      "Carry two devices and check expiry dates"
+    ],
+    "interactions": ["Beta-blockers may blunt the response"],
+    "side_effects": ["Palpitations", "Tremor", "Anxiety", "Pallor"],
+    "stop_and_seek_help": ["Always call emergency services after any use"],
+    "source": "Resuscitation Council UK - Anaphylaxis Guidelines"
+  },
+  {
+    "id": "med-022",
+    "name": "Triptans (sumatriptan and others)",
+    "category": "Prescription only",
+    "drug_class": "Serotonin 5-HT1 agonist",
+    "availability": "prescription",
+    "common_brands": ["Imitrex", "Suminat"],
+    "treats": [],
+    "conditions": ["Migraine"],
+    "how_it_works": "Targets the specific mechanism of a migraine attack rather than simply dulling pain, and can abort an attack if taken early.",
+    "adult_dose": "Prescriber-determined, with a strict limit on doses per month.",
+    "child_dose": "Specialist decision only.",
+    "why_prescription": "Triptans narrow blood vessels, so they are unsafe in uncontrolled hypertension, coronary artery disease, or after a stroke. Migraine also needs to be confirmed, since a severe headache can have serious causes. Overuse causes medication-overuse headache, which is worse than the original problem.",
+    "do_not_use_if": ["It has not been prescribed for you"],
+    "cautions": [
+      "Simple analgesia taken early is effective for many people and is the first step",
+      "Using any painkiller on more than ten days a month risks medication-overuse headache"
+    ],
+    "interactions": ["SSRIs and SNRIs", "MAOIs", "Ergot derivatives"],
+    "side_effects": ["Chest or throat tightness", "Tingling", "Drowsiness"],
+    "stop_and_seek_help": [
+      "A sudden severe headache unlike any before",
+      "Headache with fever, a stiff neck, or new weakness or confusion"
+    ],
+    "source": "NICE CG150 - Headaches in over 12s"
+  }
+]

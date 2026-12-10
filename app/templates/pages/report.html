@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% set data = record.payload %}
+{% set triage = data.triage or {} %}
+{% set candidates = (data.explanation or {}).candidates or [] %}
+{% set relief = data.relief or {} %}
+
+{% block title %}Assessment report — MedExplain-RAG{% endblock %}
+{% block progress %}{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-3" data-enter>
+      {{ ui.breadcrumbs([('History', url_for('pages.history_page')), ('Report', none)]) }}
+      <button class="button button--primary" type="button" data-print>
+        {{ ui.icon('print') }} Print or save as PDF
+      </button>
+    </div>
+
+    <article class="report" data-enter>
+      <header>
+        <p class="eyebrow">MedExplain-RAG · preliminary assessment report</p>
+        <h1 class="mt-2">Assessment summary</h1>
+        <p class="mt-2 text-sm text-ink-3">
+          Generated <time datetime="{{ record.created_at }}">{{ record.created_at | replace('T', ' ') | replace('+00:00', ' UTC') }}</time>
+          · via the {{ 'symptom checker' if record.source == 'checker' else 'conversation' }}
+          {% if record.has_images %}· included an image{% endif %}
+          · reference {{ record.id[:8] }}
+        </p>
+      </header>
+
+      <section>
+        <h2>What was described</h2>
+        <p class="text-md">“{{ record.message }}”</p>
+        {% if record.symptoms %}
+          <div class="tags mt-3 p-0!">
+            {% for symptom in record.symptoms %}<span class="tag tag--match">{{ symptom }}</span>{% endfor %}
+            {% for symptom in (data.analysis or {}).denied or [] %}<span class="tag tag--denied">{{ symptom }}</span>{% endfor %}
+          </div>
+        {% endif %}
+        {% if (data.analysis or {}).duration %}
+          <p class="mt-2 text-sm text-ink-2">Duration mentioned: {{ data.analysis.duration }}</p>
+        {% endif %}
+      </section>
+
+      {% if triage.level %}
+        <section>
+          <h2>Urgency</h2>
+          <div class="triage triage--{{ triage.level }}">
+            <div class="triage-text">
+              <strong>{{ triage.headline }}</strong>
+              <span>{{ triage.action }}</span>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      <section>
+        <h2>Summary given</h2>
+        <div class="report-prose text-base">
+          {% for paragraph in (data.response or '').split('\n\n') if paragraph.strip() %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if candidates %}
+        <section>
+          <h2>Possible conditions considered</h2>
+          <div class="table-scroll">
+            <table class="report-table">
+              <thead><tr><th scope="col">Condition</th><th scope="col">Match</th><th scope="col">Supporting symptoms</th><th scope="col">Sources</th></tr></thead>
+              <tbody>
+                {% for candidate in candidates %}
+                  <tr>
+                    <td class="font-medium">{{ candidate.condition }}</td>
+                    <td class="whitespace-nowrap">{{ candidate.confidence_label }} <span class="font-mono text-ink-3">({{ '%.2f' | format(candidate.score) }})</span></td>
+                    <td>{{ candidate.matched_symptoms | map(attribute='reported') | join(', ') or '—' }}</td>
+                    <td class="font-mono text-xs">{{ candidate.evidence | map(attribute='id') | join(', ') or '—' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="detail-note">Scores reflect symptom overlap with a reference table and retrieved evidence. They are not probabilities of disease.</p>
+        </section>
+      {% endif %}
+
+      {% if relief.options %}
+        <section>
+          <h2>Over-the-counter options shown</h2>
+          <div class="table-scroll">
+            <table class="report-table">
+              <thead><tr><th scope="col">Medicine</th><th scope="col">Adult dose</th><th scope="col">Why suggested</th></tr></thead>
+              <tbody>
+                {% for option in relief.options %}
+                  <tr><td class="font-medium">{{ option.name }}</td><td>{{ option.adult_dose or 'See label' }}</td><td>{{ option.why_suggested }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if data.evidence %}
+        <section>
+          <h2>Evidence retrieved</h2>
+          <ul class="flex flex-col gap-2 text-sm">
+            {% for document in data.evidence %}
+              <li><span class="evidence-id">{{ document.id }}</span> <strong>{{ document.title }}</strong> <span class="text-ink-3">— {{ document.source }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if record.note %}
+        <section>
+          <h2>Personal note</h2>
+          <p class="text-base">{{ record.note }}</p>
+        </section>
+      {% endif %}
+
+      <footer class="border-t border-line pt-4 text-xs text-ink-3">{{ disclaimer }}</footer>
+    </article>
+
+  </div>
+</main>
+{% endblock %}

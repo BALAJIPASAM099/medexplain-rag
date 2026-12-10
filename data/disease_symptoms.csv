@@ -1,0 +1,28 @@
+condition,symptoms,onset,category
+Common cold,"runny nose, stuffy nose, sneezing, sore throat, cough, congestion, mild fatigue",gradual,respiratory
+Influenza,"fever, chills, body aches, muscle aches, fatigue, cough, headache, sore throat",sudden,respiratory
+COVID-19,"fever, cough, sore throat, fatigue, headache, body aches, loss of taste, loss of smell, congestion, shortness of breath",variable,respiratory
+Bronchitis,"cough, mucus, chest discomfort, wheezing, fatigue, sore throat",gradual,respiratory
+Pneumonia,"cough, fever, chills, shortness of breath, chest pain, rapid breathing, confusion, fatigue",rapid,respiratory
+Asthma,"wheezing, shortness of breath, chest tightness, cough, difficulty breathing, night cough",episodic,respiratory
+Allergic rhinitis,"sneezing, runny nose, itchy eyes, watery eyes, nasal congestion, itchy nose",seasonal,allergy
+Anaphylaxis,"facial swelling, throat swelling, difficulty breathing, hives, rash, dizziness, vomiting, collapse",minutes,emergency
+Migraine,"headache, throbbing headache, nausea, vomiting, sensitivity to light, sensitivity to sound, aura, visual disturbance",hours,neurological
+Tension headache,"headache, head pressure, neck stiffness, fatigue, stress",gradual,neurological
+Gastroenteritis,"nausea, vomiting, diarrhea, stomach pain, abdominal cramps, dehydration, fever",sudden,digestive
+Dehydration,"thirst, dark urine, dry mouth, headache, fatigue, dizziness, rapid heartbeat, confusion",gradual,general
+Urinary tract infection,"burning urination, frequent urination, urgency, cloudy urine, lower abdominal pain, fever, back pain",days,urinary
+Type 2 diabetes,"excessive thirst, frequent urination, weight loss, blurred vision, fatigue, slow healing wounds, recurrent infections",slow,metabolic
+Hypertension,"headache, dizziness, nosebleed, blurred vision, fatigue",silent,cardiovascular
+Acute coronary syndrome,"chest pain, chest tightness, arm pain, jaw pain, sweating, nausea, shortness of breath",sudden,emergency
+Stroke,"slurred speech, weakness on one side, sudden confusion, severe headache, visual disturbance, facial droop",sudden,emergency
+Anaemia,"fatigue, pale skin, shortness of breath, palpitations, dizziness, headache, weakness",slow,haematological
+Hypothyroidism,"fatigue, weight gain, cold intolerance, dry skin, constipation, low mood",slow,endocrine
+Hyperthyroidism,"weight loss, heat intolerance, palpitations, tremor, anxiety, diarrhea, insomnia",slow,endocrine
+Anxiety,"palpitations, chest tightness, shortness of breath, dizziness, tingling, nausea, tremor, insomnia, restlessness",episodic,mental-health
+Pharyngitis,"sore throat, difficulty swallowing, fever, swollen glands, tonsil swelling, hoarseness",days,respiratory
+Urticaria,"hives, itching, rash, swelling, redness",minutes,skin
+Eczema,"dry skin, itching, scaly patches, redness, rash",chronic,skin
+Cellulitis,"redness, swelling, pain, warmth, pus, fever, spreading redness",days,skin
+Low back pain,"back pain, stiffness, muscle spasm, leg pain, numbness",variable,musculoskeletal
+Fever,"fever, chills, sweating, dehydration, fatigue",variable,general

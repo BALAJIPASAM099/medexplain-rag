@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Sources — MedExplain-RAG{% endblock %}
+{% block description %}The complete knowledge base the system retrieves from. Nothing is answered from outside these documents.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    {{ ui.breadcrumbs([('Sources', none)]) }}
+
+    {% call ui.page_head('Transparency', 'Sources',
+        'The complete corpus the system retrieves from. Every answer it gives is grounded in these documents and cites them by id — if something is not in here, the system should not be asserting it. You are meant to be able to check.') %}
+      {{ ui.stat_tile(documents | length, 'documents') }}
+      {{ ui.stat_tile(retrieval.engine | default('n/a'), 'search engine') }}
+    {% endcall %}
+
+    {% call ui.callout('info') %}
+      Indexed with <strong class="inline">{{ retrieval.backend_label | default('n/a') }}</strong> into a
+      {{ retrieval.dimension | default(0) }}-dimension vector space, searched with
+      <strong class="inline">{{ retrieval.engine | default('n/a') }}</strong>. This is a demonstration corpus
+      drawn from published guidance — it is not a clinical reference.
+    {% endcall %}
+
+    {% set categories = [] %}
+    {% for item in all_categories %}{% set _ = categories.append((item, item | replace('-', ' ') | title)) %}{% endfor %}
+    {% call ui.filter_bar(url_for('pages.knowledge'), query, 'Search documents by title, content or symptom…',
+                          'Search sources', active=(query or category)) %}
+      {{ ui.select('category', 'Category', categories, category, 'All categories') }}
+    {% endcall %}
+
+    {% if documents %}
+      <p class="result-count" aria-live="polite">{{ documents | length }} document{{ '' if documents | length == 1 else 's' }}</p>
+
+      <div class="doc-list">
+        {% for document in documents %}
+          <article class="doc-card" id="{{ document.id }}" {% if loop.index > 2 %}data-reveal{% else %}data-enter{% endif %}>
+            <div class="doc-head">
+              <span class="evidence-id">{{ document.id }}</span>
+              <h2>{{ document.title }}</h2>
+              <span class="pill pill--muted">{{ document.category | replace('-', ' ') }}</span>
+            </div>
+
+            <p class="doc-content">{{ document.content }}</p>
+
+            <div class="doc-meta">
+              {% if document.conditions %}
+                <div>
+                  <p class="eyebrow">Conditions</p>
+                  <div class="tags">
+                    {% for item in document.conditions %}<span class="tag tag--missing">{{ item }}</span>{% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+              {% if document.symptoms %}
+                <div>
+                  <p class="eyebrow">Symptoms</p>
+                  <div class="tags">
+                    {% for item in document.symptoms[:8] %}<span class="tag tag--match">{{ item }}</span>{% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <p class="doc-source"><strong>Source:</strong> {{ document.source }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ ui.empty_state('No document matched', url_for('pages.knowledge')) }}
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

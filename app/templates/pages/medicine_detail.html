@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}{{ medicine.name }} — MedExplain-RAG{% endblock %}
+{% block description %}{{ medicine.how_it_works }}{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner page-inner--narrow">
+
+    {{ ui.breadcrumbs([('Medicines', url_for('pages.medicines')), (medicine.name, none)]) }}
+
+    <header class="detail-head" data-enter>
+      <span class="pill {{ 'pill--rx' if medicine.availability != 'otc' else 'pill--otc' }}">
+        {{ 'Prescription only' if medicine.availability != 'otc' else 'Over the counter' }}
+      </span>
+      <h1>{{ medicine.name }}</h1>
+      <p class="detail-sub">{{ medicine.drug_class }} · {{ medicine.category }}</p>
+      {% if medicine.common_brands %}
+        <p class="med-brands">Commonly sold as {{ medicine.common_brands | join(', ') }}</p>
+      {% endif %}
+    </header>
+
+    {% if medicine.availability != 'otc' %}
+      <div class="callout callout--warn" data-enter>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6A2 2 0 0022 18L13.7 3.9a2 2 0 00-3.4 0z"/>
+        </svg>
+        <div>
+          <strong>This needs a prescription, and this app will not suggest it.</strong>
+          <p>{{ medicine.why_prescription }}</p>
+        </div>
+      </div>
+    {% endif %}
+
+    <section class="detail-section" data-enter>
+      <h2>What it does</h2>
+      <p>{{ medicine.how_it_works }}</p>
+    </section>
+
+    {% if medicine.availability == 'otc' and medicine.treats %}
+      <section class="detail-section" data-reveal>
+        <h2>Used for</h2>
+        <div class="tags">
+          {% for symptom in medicine.treats %}<span class="tag tag--match">{{ symptom }}</span>{% endfor %}
+        </div>
+        {% if medicine.conditions %}
+          <p class="detail-note">Commonly in: {{ medicine.conditions | join(', ') }}</p>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <section class="detail-section detail-section--dose" data-reveal>
+      <h2>Dose</h2>
+      <div class="dose-grid">
+        <div class="dose-card">
+          <p class="eyebrow">Adults</p>
+          <p>{{ medicine.adult_dose }}</p>
+        </div>
+        <div class="dose-card">
+          <p class="eyebrow">Children</p>
+          <p>{{ medicine.child_dose }}</p>
+        </div>
+      </div>
+      <p class="detail-note">The label on your specific product is the authority. Strengths differ between brands and formulations.</p>
+    </section>
+
+    {% if medicine.do_not_use_if %}
+      <section class="detail-section" data-reveal>
+        <h2>Do not use if</h2>
+        <ul class="list list--danger">
+          {% for item in medicine.do_not_use_if %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if medicine.cautions %}
+      <section class="detail-section" data-reveal>
+        <h2>Cautions</h2>
+        <ul class="list list--warn">
+          {% for item in medicine.cautions %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <div class="detail-columns">
+      {% if medicine.interactions %}
+        <section class="detail-section" data-reveal>
+          <h2>Interactions</h2>
+          <ul class="list">
+            {% for item in medicine.interactions %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if medicine.side_effects %}
+        <section class="detail-section" data-reveal>
+          <h2>Possible side effects</h2>
+          <ul class="list">
+            {% for item in medicine.side_effects %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+
+    {% if medicine.stop_and_seek_help %}
+      <section class="detail-section" data-reveal>
+        <h2>Stop and get medical help if</h2>
+        <ul class="list list--danger">
+          {% for item in medicine.stop_and_seek_help %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <footer class="detail-foot" data-reveal>
+      <p class="detail-note"><strong>Source:</strong> {{ medicine.source }}</p>
+      <p class="detail-note">{{ disclaimer }}</p>
+    </footer>
+
+    {% if related %}
+      <section class="detail-section" data-reveal>
+        <h2>Related</h2>
+        <div class="grid grid--cards">
+          {% for item in related %}
+            <a data-spotlight class="med-card {{ 'med-card--rx' if item.availability != 'otc' }}"
+               href="{{ url_for('pages.medicine_detail', medicine_id=item.id) }}">
+              <div class="med-card-head">
+                <h2>{{ item.name }}</h2>
+                <span class="pill {{ 'pill--rx' if item.availability != 'otc' else 'pill--otc' }}">
+                  {{ 'Rx' if item.availability != 'otc' else 'OTC' }}
+                </span>
+              </div>
+              <p class="med-class">{{ item.drug_class }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

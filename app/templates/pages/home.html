@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}MedExplain-RAG — health answers that show their work{% endblock %}
+
+{% block main %}
+<main id="main" class="min-w-0">
+
+  {# ───────────── Hero ───────────── #}
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="mx-auto grid max-w-[1180px] items-center gap-12 px-6 pb-20 pt-14 md:pt-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:pb-28">
+      <div>
+        <p class="badge-pulse inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 text-xs font-medium text-brand-text" data-enter>
+          Explainable AI · Retrieval-augmented · Multimodal
+        </p>
+
+        <h1 class="display mt-6 text-4xl text-ink sm:text-5xl lg:text-6xl" data-split>
+          Health answers that <em class="text-gradient">show their work.</em>
+        </h1>
+
+        <p class="mt-6 max-w-[54ch] text-md leading-relaxed text-ink-2 sm:text-lg" data-enter>
+          Describe how you feel in plain words — or add a photo. MedExplain-RAG retrieves matching
+          guidance from a curated medical knowledge base and explains every suggestion: the symptoms
+          that pointed there, the sources behind it, and the arithmetic of the score.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-enter>
+          <a class="button button--primary button--lg" href="{{ url_for('pages.assess') }}" data-magnetic>
+            Start an assessment {{ ui.icon('arrow', class='icon-nudge') }}
+          </a>
+          <a class="button button--lg" href="#how-it-works">See how it works</a>
+        </div>
+
+        <p class="mt-6 flex max-w-[52ch] items-start gap-2 text-sm text-ink-3" data-enter>
+          {{ ui.icon('shield', class='mt-0.5 size-4 shrink-0 text-brand') }}
+          Not a diagnosis. Emergency triage is rule-based and runs before any language model, so
+          it cannot be softened by an API failure.
+        </p>
+      </div>
+
+      {# Product preview — the project brief's own example chain. #}
+      <div class="preview p-5 sm:p-6" id="preview" data-enter data-tilt="3" aria-label="Illustration of a symptom-to-evidence chain">
+        <div class="flex items-center justify-between gap-3">
+          <p class="eyebrow">Symptom → Evidence → Condition</p>
+          <span class="pill pill--muted">Illustration</span>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+          <div class="flow-node flex-1">
+            <p class="eyebrow">Symptom</p>
+            <p class="mt-1 font-medium text-ink">Cough</p>
+            <p class="mt-1 text-xs text-ink-3">in your own words</p>
+          </div>
+          <span class="flow-link max-sm:hidden"><i></i></span>
+          <div class="flow-node flex-1">
+            <p class="eyebrow">Evidence</p>
+            <p class="mt-1 font-medium text-ink">Respiratory evidence</p>
+            <p class="mt-1 text-xs text-ink-3">retrieved, cited by id</p>
+          </div>
+          <span class="flow-link max-sm:hidden"><i></i></span>
+          <div class="flow-node flex-1 border-brand-border bg-brand-subtle">
+            <p class="eyebrow">Condition</p>
+            <p class="mt-1 font-medium text-brand-text">Bronchitis</p>
+            <p class="mt-1 text-xs text-ink-3">with the reasons</p>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-md border border-line bg-sunken p-4">
+          <div class="flex items-baseline justify-between gap-3 text-xs text-ink-3">
+            <span>Every score is shown as its parts</span>
+            <span class="font-mono">coverage · specificity · evidence</span>
+          </div>
+          <div class="meter-track mt-3"><div class="meter-fill meter-fill--strong w-[72%]"></div></div>
+          <p class="mt-3 font-mono text-xs text-ink-2">
+            {{ weights.coverage }} × coverage + {{ weights.specificity }} × specificity + {{ weights.evidence }} × evidence
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ───────────── What it reasons over (live counts) ───────────── #}
+  <section class="border-y border-line bg-surface" aria-label="What the system reasons over">
+    <dl class="mx-auto grid max-w-[1180px] grid-cols-2 gap-px bg-line md:grid-cols-4" data-reveal="group">
+      {% for value, label, note in [
+        (counts.documents, 'curated documents', 'the entire retrieval corpus'),
+        (counts.conditions, 'conditions ranked', 'each with its typical pattern'),
+        (counts.symptoms, 'symptoms recognised', 'plus everyday phrasings'),
+        (counts.otc, 'over-the-counter options', 'behind four safety gates'),
+      ] %}
+        <div class="bg-surface px-6 py-8">
+          <dd class="font-mono text-4xl font-semibold tracking-tighter text-ink" data-count="{{ value }}">{{ value }}</dd>
+          <dt class="mt-2 text-sm font-medium text-ink">{{ label }}</dt>
+          <p class="text-xs text-ink-3">{{ note }}</p>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  {# ───────────── Features ───────────── #}
+  <section class="mx-auto max-w-[1180px] px-6 py-20 lg:py-28" aria-labelledby="features-title">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">What it does</p>
+      <h2 id="features-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Built to be checked, not trusted.</h2>
+      <p class="mt-4 text-md leading-relaxed text-ink-2">
+        Most symptom tools hand you a conclusion. This one hands you the evidence trail, so you —
+        or a clinician — can see exactly how it got there.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-6" data-reveal="group">
+      <article class="bento md:col-span-3" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('chat', class='bento-icon') }}<span class="bento-index">TEXT</span></div>
+        <h3>Say it in your own words</h3>
+        <p>No medical vocabulary needed. “I can't catch my breath” becomes <em>shortness of breath</em>; “no chest pain” is recorded as ruled out, clause by clause.</p>
+      </article>
+
+      <article class="bento md:col-span-3" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('image', class='bento-icon') }}<span class="bento-index">MULTIMODAL</span></div>
+        <h3>Text, images, or both</h3>
+        <p>Attach a photo of a rash, wound or swelling. Visual findings join the same symptom vocabulary — always marked <span class="tag tag--image">from image</span> so you know their origin.</p>
+      </article>
+
+      <article class="bento md:col-span-2" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('database', class='bento-icon') }}<span class="bento-index">RAG</span></div>
+        <h3>Answers from a curated corpus</h3>
+        <p>Guidance is retrieved from {{ counts.documents }} documents you can read in full — not recalled from a model's memory.</p>
+      </article>
+
+      <article class="bento md:col-span-2" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('vector', class='bento-icon') }}<span class="bento-index">FAISS</span></div>
+        <h3>Search by meaning</h3>
+        <p>Your description is embedded and matched by semantic similarity in a FAISS index, so wording does not have to line up.</p>
+      </article>
+
+      <article class="bento md:col-span-2" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('shield', class='bento-icon') }}<span class="bento-index">GROUNDED</span></div>
+        <h3>Every claim cites its source</h3>
+        <p>The answer is written only from retrieved documents and cites each by id — <span class="cite">kb-009</span> — so unsupported statements have nowhere to hide.</p>
+      </article>
+
+      <article class="bento bento--feature md:col-span-4" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('bulb', class='bento-icon') }}<span class="pill pill--otc">Main proposed feature</span></div>
+        <h3>Explainable AI, down to the arithmetic</h3>
+        <p>For each suggested condition you see the symptoms that supported it, the typical ones you did not report, anything you ruled out, and the documents behind it. The score is never a black box:</p>
+        <div class="formula mb-0!"><code>score = {{ weights.coverage }} × coverage + {{ weights.specificity }} × specificity + {{ weights.evidence }} × evidence − penalty</code></div>
+      </article>
+
+      <article class="bento md:col-span-2" data-spotlight>
+        <div class="flex items-center justify-between">{{ ui.icon('link', class='bento-icon') }}<span class="bento-index">MAPPING</span></div>
+        <h3>Symptom → evidence → condition</h3>
+        <p>One traceable chain per symptom. Symptoms that map to nothing are shown too — an honest gap beats a silent one.</p>
+      </article>
+    </div>
+  </section>
+
+  {# ───────────── Pipeline ───────────── #}
+  <section id="how-it-works" class="border-y border-line bg-surface" aria-labelledby="pipeline-title">
+    <div class="mx-auto grid max-w-[1180px] gap-12 px-6 py-20 lg:grid-cols-[.8fr_1.2fr] lg:py-28">
+      <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+        <p class="eyebrow">How an answer is built</p>
+        <h2 id="pipeline-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Five steps, each one inspectable.</h2>
+        <p class="mt-4 text-md leading-relaxed text-ink-2">
+          Nothing happens off-stage. Every stage leaves a record you can open in the
+          explainability panel beside the conversation.
+        </p>
+        <a class="button mt-6" href="{{ url_for('pages.about') }}">Read the full method {{ ui.icon('arrow', class='icon-nudge') }}</a>
+      </div>
+
+      <ol class="timeline">
+        <span class="timeline-rail" aria-hidden="true"></span>
+        <span class="timeline-fill" data-scrub-fill aria-hidden="true"></span>
+        {% for title, text in [
+          ('Symptom analysis', 'Your words are matched against a clinical vocabulary and a table of everyday phrasings. Negation, severity and duration are detected.'),
+          ('Image analysis', 'An attached photo is described and mapped onto the same vocabulary, with its own limitations note.'),
+          ('Semantic retrieval', 'Symptoms are embedded and matched against the knowledge base in a FAISS index — by meaning, not keyword.'),
+          ('Ranking and explanation', 'Conditions are scored on coverage, specificity and evidence, minus a penalty for what you ruled out.'),
+          ('Triage and grounded answer', 'Urgency is decided by explicit rules first. The answer is then written from the retrieved documents only.'),
+        ] %}
+          <li class="timeline-step" data-reveal>
+            <span class="timeline-dot" aria-hidden="true">{{ loop.index }}</span>
+            <h3 class="font-serif text-xl tracking-tight text-ink">{{ title }}</h3>
+            <p class="mt-2 max-w-[56ch] text-base text-ink-2">{{ text }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# ───────────── Safety ───────────── #}
+  <section class="mx-auto max-w-[1180px] px-6 py-20 lg:py-28" aria-labelledby="safety-title">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Safety first</p>
+        <h2 id="safety-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Four levels of urgency. Decided by rules, not by a model.</h2>
+        <p class="mt-4 text-md leading-relaxed text-ink-2">
+          When the signs point to an emergency, every medicine suggestion is suppressed and you
+          are told to call for help — nothing else.
+        </p>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2" data-reveal="group">
+        {% for level, name, text in [
+          ('emergency', 'Emergency', 'Call an ambulance now. No self-care is suggested.'),
+          ('urgent', 'Urgent', 'See a clinician today.'),
+          ('routine', 'Routine', 'Book an appointment in the coming days.'),
+          ('self-care', 'Self-care', 'Manage at home, with clear signs for when to stop.'),
+        ] %}
+          <li class="triage triage--{{ level }} flex-col gap-1!">
+            <strong class="text-base">{{ name }}</strong>
+            <span>{{ text }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="marquee mt-16" aria-hidden="true" data-reveal>
+      {% for _ in range(2) %}
+        <div class="marquee-track">
+          {% for name in conditions %}<span class="tag tag--missing px-3! py-1.5! text-xs!">{{ name }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="mt-3 text-center text-xs text-ink-3" data-reveal>
+      The {{ counts.conditions }} conditions the ranker can match — <a href="{{ url_for('pages.conditions') }}">browse them all</a>.
+    </p>
+  </section>
+
+  {# ───────────── Call to action ───────────── #}
+  <section class="mx-auto max-w-[1180px] px-6 pb-20 lg:pb-28">
+    <div class="cta-panel px-6 py-14 text-center sm:px-12 sm:py-20" data-reveal>
+      <h2 class="display mx-auto max-w-[18ch] text-3xl sm:text-5xl">See the reasoning for yourself.</h2>
+      <p class="mx-auto mt-5 max-w-[52ch] text-md leading-relaxed text-white/75">
+        Describe a symptom and open the explanation panel. It takes a few seconds, and your
+        history stays on this machine.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="button button--onbrand button--lg" href="{{ url_for('pages.assess') }}" data-magnetic>
+          Start an assessment {{ ui.icon('arrow', class='icon-nudge') }}
+        </a>
+        <a class="button button--glass button--lg" href="{{ url_for('pages.checker') }}">Use the symptom checker</a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap justify-center gap-2 text-xs">
+        <li class="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          {{ 'Gemini connected' if status.gemini.available else 'Running offline — no API key needed' }}
+        </li>
+        <li class="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          Search: {{ status.retrieval.engine | default('n/a') }} · {{ status.retrieval.backend_label | default('n/a') }}
+        </li>
+        <li class="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          Outcome model {{ 'loaded' if status.outcome_model.available else 'not trained' }}
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/home.js') }}"></script>
+{% endblock %}

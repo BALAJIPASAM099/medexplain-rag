@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}History — MedExplain-RAG{% endblock %}
+{% block description %}Your previous assessments, stored locally on this machine.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+
+    {{ ui.breadcrumbs([('History', none)]) }}
+    {{ ui.page_head('Your record', 'History',
+        'Your previous assessments. Useful for spotting a pattern — and for showing a clinician what has been going on and when.') }}
+
+    {% call ui.callout('info') %}
+      These assessments belong to your account and are stored in a local database on this
+      machine. Only you can see them when signed in, and you can delete any of them at any time.
+    {% endcall %}
+
+    <div class="insights" id="insights" hidden></div>
+
+    <div class="filter-bar" role="search" data-enter>
+      <div class="search-field">
+        {{ ui.icon('search', class='') }}
+        <label class="sr-only" for="history-search">Search history</label>
+        <input type="search" id="history-search" maxlength="100" placeholder="Search what you described, a symptom, or your notes…">
+      </div>
+      <label class="sr-only" for="history-level">Triage level</label>
+      <select id="history-level">
+        <option value="">All levels</option>
+        <option value="emergency">Emergency</option>
+        <option value="urgent">Urgent</option>
+        <option value="routine">Routine</option>
+        <option value="self-care">Self-care</option>
+      </select>
+      <button class="button button--danger" id="clear-history" type="button" disabled>Clear all</button>
+    </div>
+
+    <div id="history-list">
+      <div class="skeleton mb-3 h-21"></div>
+      <div class="skeleton mb-3 h-21"></div>
+      <div class="skeleton h-21"></div>
+    </div>
+
+  </div>
+</main>
+
+<div class="modal" id="detail-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header class="modal-head">
+      <h2 id="modal-title">Assessment detail</h2>
+      <button class="icon-button" type="button" data-close aria-label="Close">{{ ui.icon('close', class='', stroke=2) }}</button>
+    </header>
+    <div class="modal-body" id="modal-body" data-lenis-prevent></div>
+    <footer class="modal-foot" id="modal-foot" hidden></footer>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/history.js') }}"></script>
+{% endblock %}

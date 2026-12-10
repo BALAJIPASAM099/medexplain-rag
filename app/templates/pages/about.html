@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}How it works — MedExplain-RAG{% endblock %}
+{% block description %}How MedExplain-RAG reaches an answer: the pipeline, the scoring, the safety rules, and what it deliberately will not do.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner page-inner--narrow">
+
+    {{ ui.breadcrumbs([('How it works', none)]) }}
+
+    <header class="page-head page-head--stacked">
+      <div>
+        <p class="eyebrow" data-enter>About</p>
+        <h1 data-enter>How it works</h1>
+        <p class="lede" data-enter>
+          MedExplain-RAG answers from a fixed set of documents and shows its reasoning, so you
+          can check it rather than trust it. Here is exactly what happens between your words
+          and the answer.
+        </p>
+      </div>
+    </header>
+
+    <div class="callout callout--warn" data-enter>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6A2 2 0 0022 18L13.7 3.9a2 2 0 00-3.4 0z"/>
+      </svg>
+      <div>
+        <strong>This is not a diagnosis, and it is not a doctor.</strong>
+        <p>
+          It cannot examine you, order a test, or know your history. It is a way to organise
+          what you are feeling and see what published guidance says about it, before you speak
+          to someone who can actually assess you.
+        </p>
+      </div>
+    </div>
+
+    <section class="detail-section" data-enter>
+      <h2>The pipeline</h2>
+      <ol class="steps">
+        <li>
+          <strong>Symptom analysis</strong>
+          <p>
+            Your words are matched against a clinical vocabulary plus a table of everyday
+            phrasings, so <em>"I can't catch my breath"</em> becomes <em>shortness of breath</em>.
+            Negation is handled by clause, so <em>"no chest pain"</em> is recorded as ruled out,
+            while <em>"denies chest pain but has slurred speech"</em> still registers the slurred
+            speech. With a Gemini key configured, a second pass catches paraphrase the table misses.
+          </p>
+        </li>
+        <li>
+          <strong>Image analysis</strong>
+          <p>
+            If you attach a photo, it is described and mapped onto the same symptom vocabulary,
+            so visual findings feed the ranking exactly like typed ones — marked with a ◈ so you
+            always know which evidence came from a picture.
+          </p>
+        </li>
+        <li>
+          <strong>Retrieval</strong>
+          <p>
+            Your symptoms are embedded into a vector and matched against
+            {{ retrieval.documents | default(0) }} curated documents in a FAISS index by meaning
+            rather than keyword. You can read every one of them on the
+            <a href="{{ url_for('pages.knowledge') }}">Sources</a> page.
+          </p>
+        </li>
+        <li>
+          <strong>Ranking and explanation</strong>
+          <p>
+            Candidate conditions are scored on how much of their typical pattern you reported,
+            how much of your report they explain, and how strongly the retrieved documents back
+            them — minus a penalty for anything you ruled out. The arithmetic is shown for every
+            candidate.
+          </p>
+        </li>
+        <li>
+          <strong>Triage and answer</strong>
+          <p>
+            Urgency is decided by explicit rules <em>before</em> any language model runs, so it
+            cannot be softened by an API failure. The written answer is then generated using only
+            the retrieved documents, citing each one by id.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>How the score is built</h2>
+      <div class="formula">
+        <code>score = {{ weights.coverage }} × coverage + {{ weights.specificity }} × specificity + {{ weights.evidence }} × evidence − {{ penalty }} × ruled-out symptoms</code>
+      </div>
+      <dl class="definition-list">
+        <dt>Coverage</dt>
+        <dd>How much of that condition's typical picture you actually reported.</dd>
+        <dt>Specificity</dt>
+        <dd>How much of what you reported this particular condition explains.</dd>
+        <dt>Evidence</dt>
+        <dd>The strongest similarity among retrieved documents that name the condition.</dd>
+        <dt>Penalty</dt>
+        <dd>Subtracted for each symptom you explicitly ruled out that is typical of it.</dd>
+      </dl>
+      <p class="detail-note">
+        Confidence is capped at {{ max_confidence }} and labelled in words, never as a bare percentage — because
+        a number like "91%" reads as clinical certainty, and this is symptom overlap with a
+        curated table, not a probability of disease.
+      </p>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>Medicines: what it will and won't do</h2>
+      <div class="two-col">
+        <div class="col-card col-card--yes">
+          <h3>It will</h3>
+          <ul class="list">
+            <li>Suggest over-the-counter options for symptom relief</li>
+            <li>Give label doses for adults and children</li>
+            <li>Filter out medicines unsafe for your age, pregnancy, conditions or allergies — and tell you what it removed and why</li>
+            <li>Name prescription drugs and explain why they need a clinician</li>
+            <li>Tell you when to stop self-treating</li>
+          </ul>
+        </div>
+        <div class="col-card col-card--no">
+          <h3>It won't</h3>
+          <ul class="list">
+            <li>Prescribe antibiotics, steroids or any prescription-only medicine</li>
+            <li>Suggest anything at all when the triage is an emergency</li>
+            <li>Tell you to stop or change a medicine a doctor prescribed</li>
+            <li>Replace reading the label on your own product</li>
+            <li>Pretend a photograph can confirm anything</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>Honest limitations</h2>
+      <ul class="list list--warn">
+        <li>The knowledge base is {{ retrieval.documents | default(0) }} documents — a demonstration corpus, not a clinical reference.</li>
+        <li>Ranking reflects symptom overlap with a curated table, not how common a condition actually is in your population.</li>
+        <li>It knows nothing about your history, examination findings, or test results.</li>
+        <li>The outcome model is trained on a few hundred rows and is shown with its own accuracy figures precisely so nobody mistakes it for a clinical prediction.</li>
+        <li>Photographs cannot show depth, warmth, pain, or how something is changing over time.</li>
+      </ul>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>System status</h2>
+      <dl class="kv kv--roomy">
+        <dt>Knowledge base</dt><dd>{{ retrieval.documents | default(0) }} documents</dd>
+        <dt>Embedding backend</dt><dd>{{ retrieval.backend_label | default('n/a') }}</dd>
+        <dt>Search engine</dt><dd>{{ retrieval.engine | default('n/a') }}</dd>
+        <dt>Vector dimension</dt><dd>{{ retrieval.dimension | default(0) }}</dd>
+        <dt>Gemini</dt><dd>{{ 'connected — ' + (gemini.model or '') if gemini.available else 'offline (no API key)' }}</dd>
+        <dt>Medicine reference</dt><dd>{{ medicine_count }} entries</dd>
+        <dt>Outcome model</dt><dd>{{ 'trained' if outcome_available else 'not trained' }}</dd>
+      </dl>
+      {% if not gemini.available %}
+        <p class="detail-note">
+          Running in offline mode. Symptom analysis, retrieval, ranking and explanation all work;
+          add a Gemini key to <code>.env</code> to enable image understanding and natural answer
+          generation.
+        </p>
+      {% endif %}
+    </section>
+
+    <footer class="detail-foot" data-reveal>
+      <p class="detail-note">{{ disclaimer }}</p>
+    </footer>
+
+  </div>
+</main>
+{% endblock %}

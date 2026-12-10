@@ -1,0 +1,16 @@
+{
+  "name": "medexplain-rag-frontend",
+  "private": true,
+  "description": "Build tooling for the MedExplain-RAG stylesheet and vendored motion libraries. Not needed to run the app - the built files are committed.",
+  "scripts": {
+    "build": "tailwindcss -i app/static/src/main.css -o app/static/css/app.css --minify",
+    "watch": "tailwindcss -i app/static/src/main.css -o app/static/css/app.css --watch",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0"
+  }
+}

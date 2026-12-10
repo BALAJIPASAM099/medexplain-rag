@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Assess — MedExplain-RAG{% endblock %}
+{% block layout %}fixed{% endblock %}
+{% block progress %}{% endblock %}
+
+{% block topbar_extra %}
+  <div class="capabilities" id="capabilities" aria-label="System capabilities">
+    <span class="chip chip--loading">Checking…</span>
+  </div>
+{% endblock %}
+
+{% block main %}
+<main class="workspace" id="main">
+
+  <section class="conversation" aria-label="Symptom conversation">
+
+    <div class="thread" id="thread" aria-live="polite" data-lenis-prevent>
+      <article class="msg msg--assistant">
+        <div class="msg-avatar" aria-hidden="true">{{ ui.icon('plus', class='', stroke=2) }}</div>
+        <div class="msg-body">
+          <div class="bubble">
+            <p>Hello — I'm MedExplain-RAG. Tell me what you're feeling in your own words; there's no need for medical terms.</p>
+            <p>You can attach a photo of a rash, wound or swelling. For everything I suggest, I'll show you <strong>which symptoms</strong> pointed there, <strong>which sources</strong> back it up, and <strong>what may help</strong>.</p>
+          </div>
+          <div class="msg-meta">Not a diagnosis · Always check with a clinician</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="prompts" id="prompts" aria-label="Example descriptions" data-enter>
+      <button type="button">I've had a pounding headache and light hurts my eyes since yesterday</button>
+      <button type="button">Fever, chills and aching all over since last night, no cough</button>
+      <button type="button">Sore throat and can't stop sneezing for three days</button>
+      <button type="button">Burning when I pee and I'm going constantly</button>
+    </div>
+
+    <form class="composer" id="composer" novalidate data-enter>
+      <div class="attachments" id="attachments" hidden></div>
+
+      <div class="composer-row">
+        <label class="icon-button icon-button--ghost" for="image-input" title="Attach an image (or drop / paste one)">
+          {{ ui.icon('image', class='') }}
+          <span class="sr-only">Attach an image</span>
+        </label>
+        <input type="file" id="image-input" class="sr-only" accept="image/png,image/jpeg,image/webp" multiple tabindex="-1">
+
+        <label class="sr-only" for="message">Describe your symptoms</label>
+        <textarea id="message" rows="1" placeholder="Describe what you're feeling…" autocomplete="off"
+                  aria-describedby="char-count"></textarea>
+
+        <button class="send-button" type="submit" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="composer-meta max-sm:justify-end">
+        <span class="max-sm:hidden">Enter to send · Shift+Enter for a new line · up to {{ limits.images }} images, {{ limits.upload_mb }} MB</span>
+        <span class="char-count" id="char-count" aria-live="polite"></span>
+      </div>
+
+      <details class="profile" id="profile">
+        <summary>About you — makes medicine guidance safer</summary>
+        <div class="profile-grid">
+          {{ ui.profile_fields() }}
+          <label class="profile-wide">Existing conditions
+            <input type="text" id="conditions" maxlength="300" placeholder="e.g. asthma, stomach ulcer, kidney disease">
+          </label>
+          <label class="profile-wide">Drug allergies
+            <input type="text" id="allergies" maxlength="300" placeholder="e.g. penicillin, ibuprofen">
+          </label>
+          <label class="profile-check">
+            <input type="checkbox" id="pregnant"> Pregnant or breastfeeding
+          </label>
+        </div>
+        <p class="profile-note">Used only to filter out medicines that would be unsafe for you. Stored on this device.</p>
+      </details>
+    </form>
+  </section>
+
+  <aside class="inspector" aria-label="Explanation panel">
+    <header class="inspector-head">
+      <div>
+        <p class="eyebrow">Explainability</p>
+        <h2>Why this answer</h2>
+      </div>
+      <span class="latency" id="latency" hidden></span>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Explanation views">
+      <span class="tab-thumb" aria-hidden="true"></span>
+      {% for key, label in [('reasoning', 'Reasoning'), ('relief', 'Relief'), ('map', 'Map'), ('evidence', 'Evidence'), ('model', 'Model')] %}
+        <button class="tab {{ 'is-active' if loop.first }}" type="button" role="tab" id="tab-{{ key }}"
+                data-panel="{{ key }}" aria-controls="panel-{{ key }}"
+                aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="inspector-body" id="inspector-body" data-lenis-prevent>
+      <div class="panel is-active" role="tabpanel" id="panel-reasoning" data-panel="reasoning" aria-labelledby="tab-reasoning">
+        <div class="empty">
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="21" cy="21" r="13"/><path d="M31 31l10 10"/><path d="M21 15v6l4 3"/>
+            </svg>
+          </div>
+          <h3>Nothing to explain yet</h3>
+          <p>Describe your symptoms and this panel will show the ranked conditions, the exact symptoms that supported each one, and the score behind them.</p>
+        </div>
+      </div>
+      {% for key, title, text in [
+        ('relief', 'No relief options yet', 'Over-the-counter options appear here, filtered for your age, conditions and allergies.'),
+        ('map', 'No symptoms mapped yet', 'Each symptom will be traced to the evidence that mentions it and the conditions it points toward.'),
+        ('evidence', 'No evidence yet', 'The documents retrieved for your description appear here with their similarity scores.'),
+        ('model', 'No run yet', 'Pipeline timings and model details appear after your first assessment.'),
+      ] %}
+        <div class="panel" role="tabpanel" id="panel-{{ key }}" data-panel="{{ key }}" aria-labelledby="tab-{{ key }}" hidden>
+          <div class="empty"><h3>{{ title }}</h3><p>{{ text }}</p></div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <footer class="inspector-foot">
+      {{ ui.icon('info', class='') }}
+      <p>{{ disclaimer }}</p>
+    </footer>
+  </aside>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/assess.js') }}"></script>
+{% endblock %}
